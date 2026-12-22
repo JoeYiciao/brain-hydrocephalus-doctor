@@ -85,7 +85,7 @@ try {
     if (-not $licenseText.StartsWith('aca_') -or $licenseText.Length -ne 18) {
         throw '金鑰格式不符：請確認包含 aca_ 且總長為 18 字元。'
     }
-    $licenseText | & '.\.venv\Scripts\python.exe' -c 'import sys; from totalsegmentator.config import setup_totalseg, set_license_number; setup_totalseg(); set_license_number(sys.stdin.readline().strip())'
+    $licenseText | & '.\.venv\Scripts\python.exe' -c 'import sys; from totalsegmentator.config import setup_totalseg, set_license_number; setup_totalseg(); set_license_number(sys.stdin.readline().lstrip(chr(65279)).strip())'
     if ($LASTEXITCODE -ne 0) { throw '授權設定失敗，請確認金鑰及網路連線後重試。' }
     Write-Host '授權已保存。請重新執行安裝。'
 }

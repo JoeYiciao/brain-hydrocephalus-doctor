@@ -190,7 +190,9 @@ function Set-TotalSegmentatorLicense {
 from totalsegmentator.config import setup_totalseg, set_license_number
 import sys
 setup_totalseg()
-set_license_number(sys.stdin.readline().strip())
+# Windows PowerShell 5.1 can prepend a UTF-8 BOM to native stdin.
+# Remove the transport marker before submitting the unchanged key for validation.
+set_license_number(sys.stdin.readline().lstrip('\ufeff').strip())
 '@
     $License | & $python -c $saveScript
     $License = $null
