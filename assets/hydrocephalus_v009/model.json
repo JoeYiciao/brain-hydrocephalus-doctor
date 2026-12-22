@@ -1,0 +1,50 @@
+{
+  "version": "V009",
+  "model_id": "V009_N04_LR_or_SVM_selected_LR_C10",
+  "algorithm": "LR",
+  "C": 10.0,
+  "decision_policy": "model_only",
+  "features": [
+    "ventricle_icv_ratio",
+    "ivh_total_ml",
+    "third_ivh_ml",
+    "lateral_asymmetry"
+  ],
+  "scaler_mean": [
+    0.03288168920776031,
+    6.710376467383242,
+    0.4343625205794123,
+    0.20588456016960652
+  ],
+  "scaler_scale": [
+    0.019628398571550545,
+    8.670900515746851,
+    0.8455259131770118,
+    0.21364313661843315
+  ],
+  "coefficients": [
+    2.4890129261636864,
+    1.39529103349514,
+    1.7880992369383473,
+    1.8056878029458272
+  ],
+  "intercept": -0.8503145963238602,
+  "decision_threshold": 0.3820467623145289,
+  "evans_threshold": 0.33,
+  "evans_rule_enabled": false,
+  "source_joblib_sha256": "6b9df78c56d55744612c15c6bb7088a041608156093b5fb3b58071f12fe78138",
+  "input_sha256": "ec5a508a811b50e0699cb751a379c049106a623943dd942e04ac6b4449250a66",
+  "development_n": 51,
+  "positive": 16,
+  "negative": 35,
+  "validation_summary": {
+    "accuracy": 0.8823529411764706,
+    "sensitivity": 0.6875,
+    "specificity": 0.9714285714285714,
+    "tp": 11,
+    "fn": 5,
+    "tn": 34,
+    "fp": 1
+  },
+  "validation_note": "Nested LOOCV policy estimates; not predictions of this full-data refit on its training rows. Same-cohort exploration, no external validation."
+}

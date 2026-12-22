@@ -1,0 +1,35 @@
+{
+  "policy": "Known incorrect frontal-horn selections never trigger Evans rule. Matched by exact original CT filename, not analysis order. Renamed files require manual QC.",
+  "cases": [
+    {
+      "case_id": "8",
+      "ct_filename": "8_ID_3dab46e7_ID_e837f87e46.nii.gz",
+      "reason": "腦室遮罩正確，但前角候選位置／量測位置選錯（依本次與前次使用者澄清）"
+    },
+    {
+      "case_id": "14",
+      "ct_filename": "14_ID_73cae446_ID_852cb06998.nii.gz",
+      "reason": "腦室遮罩正確，但前角候選位置／量測位置選錯（依本次與前次使用者澄清）"
+    },
+    {
+      "case_id": "22",
+      "ct_filename": "22_ID_cf8f428f_ID_61ec5a3e22.nii.gz",
+      "reason": "腦室遮罩正確，但前角候選位置／量測位置選錯（依本次與前次使用者澄清）"
+    },
+    {
+      "case_id": "33",
+      "ct_filename": "33_CQ500-80.nii.gz",
+      "reason": "腦室遮罩正確，但前角候選位置／量測位置選錯（依本次與前次使用者澄清）"
+    },
+    {
+      "case_id": "60",
+      "ct_filename": "073.nii.gz",
+      "reason": "腦室遮罩正確，但前角候選位置／量測位置選錯（沿用前次第2種定義）"
+    },
+    {
+      "case_id": "62",
+      "ct_filename": "079.nii.gz",
+      "reason": "腦室遮罩正確，但前角候選位置／量測位置選錯（依本次與前次使用者澄清）"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+/* --- ANALİZ SAYFASI GENEL DÜZENİ --- */
+.analysis-page {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 15px;
+    display: flex;
+    gap: 15px;
+    overflow: hidden;
+}
+
+/* --- SOL SÜTUN (SONUÇ PANELİ) --- */
+.result-panel {
+    flex: 0 0 320px;
+    height: 100%;
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: background-color 0.3s ease;
+}
+
+/* --- SAĞ SÜTUN (GÖRSELLER) --- */
+.visuals-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+    min-width: 0;
+}
+
+/* --- 3D GÖRÜNTÜLEME ALANI --- */
+.visualization-panel {
+    flex: 5;
+    background: var(--viz-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    transition: background 0.3s ease;
+}
+
+.visualization-panel h3 {
+    padding: 15px 20px;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* --- ANALİZ SONUÇ DETAYLARI --- */
+.result-header h3 {
+    font-weight: 600;
+    color: var(--accent-cyan);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.patient-id {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.status-icon-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    font-size: 60px;
+}
+
+.status-icon.danger {
+    color: var(--danger-red);
+    filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.4));
+}
+
+.status-icon.safe {
+    color: #10b981;
+    filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.4));
+}
+
+.result-main {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--text-main);
+}
+
+.result-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.danger-text {
+    color: var(--danger-red);
+}
+
+.safe-text {
+    color: #10b981;
+}
+
+/* --- İSTATİSTİK KUTULARI --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+.stat-box {
+    background: var(--border-color);
+    padding: 15px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-box label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.voxel-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.metric-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+.danger-value {
+    color: #f87171;
+}
+
+.unit {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.analysis-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-analysis {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.model-unavailable {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    color: var(--text-muted);
+    text-align: center;
+    background: rgba(2, 6, 23, 0.44);
+}
+
+.model-unavailable strong {
+    color: var(--text-main);
+    font-size: 16px;
+}
+
+.model-unavailable span {
+    max-width: 420px;
+    line-height: 1.6;
+}
+
+.model-unavailable small {
+    max-width: 540px;
+    color: #fca5a5;
+    overflow-wrap: anywhere;
+}
+
+/* --- AKSİYON BUTONLARI --- */
+.export-pdf-btn {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-weight: 600;
+    width: 100%;
+    font-size: 13px;
+}
+
+.export-pdf-btn {
+    background: var(--border-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.export-pdf-btn:hover {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: white;
+}
+
+.classification-header {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.classification-header span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.classification-header strong {
+    color: var(--accent-cyan);
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.classification-header small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.classification-summary {
+    margin: 10px 0 0;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}

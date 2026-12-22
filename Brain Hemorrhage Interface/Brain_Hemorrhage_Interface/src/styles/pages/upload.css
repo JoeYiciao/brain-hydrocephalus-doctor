@@ -1,0 +1,58 @@
+/* --- YÜKLEME (UPLOAD) SAYFASI --- */
+.upload-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 55;
+}
+
+.upload-box {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    border: 3px dashed var(--border-color);
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-panel);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 60;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.upload-box:hover {
+    border-color: var(--accent-cyan);
+    background: var(--bg-app);
+}
+
+.icon-wrapper {
+    font-size: 100px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.upload-box:hover .icon-wrapper {
+    color: var(--accent-cyan);
+}
+
+.upload-box h2 {
+    font-size: 32px;
+    margin: 0;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-main);
+}
+
+.upload-box p {
+    color: var(--text-muted);
+    margin-top: 15px;
+    font-size: 16px;
+}

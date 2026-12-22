@@ -1,0 +1,36 @@
+{
+  "name": "brain-hemorrhage-interface",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "test": "node --test tests/objectUrlCache.test.js tests/cacheManager.test.js tests/anatomyVisibility.test.js tests/maskLayerGroups.test.js tests/midlineShiftPresentation.test.js tests/ventricleVolumePresentation.test.js tests/intracranialVolumePresentation.test.js tests/evansIndexPresentation.test.js tests/evansIndexFixedCaseContract.test.js tests/pdfVentricleVolumeContract.test.js tests/ventricleSurfaceFixedCaseContract.test.js tests/intracranialVolumeFixedCaseContract.test.js tests/analysisViewMode.test.js tests/sliceDockPosition.test.js tests/sliceDockLayout.test.js tests/sliceControlsPresentation.test.js tests/sliceWheelIsolation.test.js tests/devServerPort.test.js tests/studyDate.test.js tests/resultSelection.test.js tests/themePalette.test.js tests/viewerLayerLayout.test.js tests/clinicalWorkspaceShell.test.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.2",
+    "html2canvas": "^1.4.1",
+    "i18next": "^25.7.3",
+    "jspdf": "^4.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-i18next": "^16.5.0",
+    "react-icons": "^5.5.0",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "vite": "^7.2.4"
+  }
+}

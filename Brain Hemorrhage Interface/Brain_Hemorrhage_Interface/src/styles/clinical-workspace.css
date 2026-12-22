@@ -1,0 +1,2858 @@
+/* -------------------------------------------------------------------------
+   Clinical production workspace
+
+   This layer translates the approved prototype into the existing application.
+   It changes composition and presentation only. Imaging, analysis and export
+   behaviour continues to live in the established React modules.
+   ------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  --workspace-canvas: #edf0ec;
+  --workspace-surface: #fbfaf7;
+  --workspace-surface-soft: #f3f5f1;
+  --workspace-surface-strong: #e5ebe6;
+  --workspace-ink: #1d3733;
+  --workspace-ink-soft: #4f635e;
+  --workspace-muted: #6b7c77;
+  --workspace-line: #cfd8d2;
+  --workspace-line-strong: #adbbb4;
+  --workspace-accent: #3f675e;
+  --workspace-accent-soft: #dce8e2;
+  --workspace-risk: #9a5053;
+  --workspace-risk-soft: #f3e5e3;
+  --workspace-warning: #745c31;
+  --workspace-warning-soft: #f4eddd;
+  --workspace-shadow: 0 14px 34px rgba(45, 67, 60, 0.09);
+  --workspace-shadow-soft: 0 6px 18px rgba(45, 67, 60, 0.06);
+  --workspace-viewer: #111c1c;
+}
+[data-theme="dark"] {
+  --workspace-canvas: #15201e;
+  --workspace-surface: #1d2a27;
+  --workspace-surface-soft: #24322e;
+  --workspace-surface-strong: #2b3b36;
+  --workspace-ink: #e8efec;
+  --workspace-ink-soft: #c3d0cc;
+  --workspace-muted: #98aaa4;
+  --workspace-line: #344740;
+  --workspace-line-strong: #50635d;
+  --workspace-accent: #a0c0b6;
+  --workspace-accent-soft: #30463f;
+  --workspace-risk: #e08c8b;
+  --workspace-risk-soft: #453130;
+  --workspace-warning: #d5b67c;
+  --workspace-warning-soft: #403829;
+  --workspace-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
+  --workspace-shadow-soft: 0 7px 20px rgba(0, 0, 0, 0.18);
+  --workspace-viewer: #0c1617;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--workspace-canvas);
+  color: var(--workspace-ink);
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+}
+
+button {
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms ease;
+}
+
+/* App frame ----------------------------------------------------------- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--workspace-canvas);
+}
+
+.app-container::before,
+.app-container::after {
+  display: none;
+}
+
+.top-panel.workspace-topbar {
+  position: relative;
+  inset: auto;
+  z-index: 40;
+  display: grid;
+  flex: 0 0 64px;
+  grid-template-columns: minmax(190px, 1fr) auto minmax(360px, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: 64px;
+  padding: 0 20px;
+  border: 0;
+  border-bottom: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--workspace-surface) 95%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+}
+
+.workspace-brand {
+  display: inline-flex;
+  width: max-content;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--workspace-ink);
+  text-align: left;
+}
+
+.workspace-brand:hover {
+  color: var(--workspace-accent);
+}
+
+.workspace-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid var(--workspace-line-strong);
+  border-radius: 10px;
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.workspace-brand-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.workspace-brand-copy {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.workspace-brand-copy strong {
+  font-size: 14px;
+  font-weight: 760;
+  letter-spacing: 0.045em;
+  line-height: 1.1;
+}
+
+.workspace-brand-copy small {
+  color: var(--workspace-muted);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.workspace-primary-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.workspace-primary-nav button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--workspace-ink-soft);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.workspace-primary-nav button:hover {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-accent);
+}
+
+.workspace-primary-nav button.active {
+  border-color: var(--workspace-line);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+  box-shadow: none;
+}
+
+.header-actions.workspace-header-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.workspace-header-actions .engine-status,
+.workspace-text-action,
+.workspace-export-action,
+.workspace-header-actions .header-icon-button {
+  min-height: 36px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.workspace-header-actions .engine-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--workspace-accent);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.workspace-text-action,
+.workspace-export-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+  font-size: 13px;
+  font-weight: 680;
+}
+
+.workspace-text-action:hover {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.workspace-export-action {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  color: var(--workspace-surface);
+}
+
+.workspace-export-action:hover:not(:disabled) {
+  border-color: var(--workspace-ink);
+  background: var(--workspace-ink);
+  color: var(--workspace-surface);
+}
+
+.workspace-export-action:disabled {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-strong);
+  color: var(--workspace-muted);
+  opacity: 0.68;
+}
+
+.workspace-header-actions .header-icon-button {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  color: var(--workspace-ink-soft);
+}
+
+.workspace-header-actions .header-icon-button:hover,
+.workspace-header-actions .header-icon-button.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.workspace-header-actions .header-notification-popover {
+  top: calc(100% + 10px);
+  right: 0;
+  border-color: var(--workspace-line);
+  border-radius: 12px;
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow);
+  color: var(--workspace-ink);
+}
+
+/* Recent studies ------------------------------------------------------ */
+.recent-workbar {
+  position: relative;
+  z-index: 30;
+  display: grid;
+  flex: 0 0 82px;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 82px;
+  min-height: 0;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--workspace-line);
+  background: color-mix(in srgb, var(--workspace-surface-soft) 95%, transparent);
+  transition: height 180ms ease, flex-basis 180ms ease, padding 180ms ease;
+}
+
+.recent-workbar-heading {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recent-workbar-heading strong {
+  color: var(--workspace-ink);
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.recent-workbar-heading span {
+  color: var(--workspace-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.recent-case-track {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1px 2px 4px;
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+}
+
+.recent-case {
+  display: grid;
+  min-width: min(268px, 70vw);
+  min-height: 56px;
+  flex: 0 0 auto;
+  grid-template-columns: 38px minmax(118px, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 10px;
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+  text-align: left;
+}
+
+.recent-case:hover {
+  border-color: var(--workspace-line-strong);
+  background: var(--workspace-surface-soft);
+}
+
+.recent-case.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.recent-case-thickness {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--workspace-surface-strong);
+  color: var(--workspace-accent);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recent-case-thickness svg {
+  width: 16px;
+  height: 16px;
+}
+
+.recent-case-copy {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.recent-case-copy strong,
+.recent-case-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-case-copy strong {
+  color: var(--workspace-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.recent-case-copy small {
+  color: var(--workspace-muted);
+  font-size: 12px;
+}
+
+.recent-case-shift {
+  color: var(--workspace-risk);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recent-library-action {
+  min-width: 230px;
+}
+
+.recent-library-icon {
+  color: var(--workspace-muted);
+}
+
+.recent-workbar-toggle {
+  display: inline-flex;
+  min-width: 72px;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 9px;
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recent-workbar-toggle:hover {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.recent-workbar.is-collapsed {
+  display: flex;
+  flex: 0 0 38px;
+  width: 100%;
+  height: 38px;
+  justify-content: flex-end;
+  padding: 4px 20px;
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
+.recent-workbar.is-collapsed .recent-workbar-heading,
+.recent-workbar.is-collapsed .recent-case-track {
+  display: none;
+}
+
+.recent-workbar.is-collapsed .recent-workbar-toggle {
+  min-width: 78px;
+  min-height: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border-color: var(--workspace-line-strong);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.recent-workbar.is-collapsed .recent-toggle-direction {
+  display: none;
+}
+
+/* Shared page canvas -------------------------------------------------- */
+.content-area {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  background-color: var(--workspace-canvas);
+  background-image: none;
+  scrollbar-gutter: stable;
+}
+
+.upload-page,
+.model-page,
+.analysis-page.neuroflow-analysis {
+  position: relative;
+  inset: auto;
+  width: min(100%, 1760px);
+  min-width: 0;
+  min-height: 100%;
+  height: auto;
+  margin: 0 auto;
+  padding: 14px clamp(14px, 2vw, 28px) 30px;
+  overflow: visible;
+  background: transparent;
+}
+
+.upload-page-header,
+.model-page-heading,
+.clinical-page-header,
+.analysis-page.neuroflow-analysis .analysis-page-header {
+  border: 1px solid var(--workspace-line);
+  border-radius: 14px;
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.upload-page-header,
+.model-page-heading,
+.clinical-page-header {
+  max-width: none;
+  padding: 18px 20px;
+}
+
+.upload-page-header h2,
+.model-page-heading h2,
+.clinical-page-header h2 {
+  color: var(--workspace-ink);
+}
+
+/* Analysis summary ---------------------------------------------------- */
+.analysis-page.neuroflow-analysis .analysis-page-header {
+  display: grid;
+  min-height: 112px;
+  grid-template-columns: minmax(260px, 1fr) minmax(620px, auto);
+  align-items: center;
+  gap: 22px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid var(--workspace-line);
+}
+
+.analysis-page.neuroflow-analysis .analysis-title-block {
+  min-width: 0;
+}
+
+.analysis-page.neuroflow-analysis .analysis-title-block h2 {
+  overflow: hidden;
+  color: var(--workspace-ink);
+  font-size: clamp(25px, 2vw, 32px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-kicker {
+  color: var(--workspace-accent);
+  font-size: 12px;
+}
+
+.analysis-study-meta {
+  color: var(--workspace-muted);
+  font-size: 12px;
+}
+
+.analysis-header-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.analysis-sync-status {
+  min-width: 0;
+  max-width: 210px;
+  flex: 0 1 210px;
+  padding: 9px 10px;
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-soft);
+}
+
+.analysis-sync-status > span {
+  width: 30px;
+  height: 30px;
+}
+
+.analysis-sync-status div {
+  min-width: 0;
+}
+
+.analysis-sync-status b,
+.analysis-sync-status small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-quick-facts {
+  display: grid;
+  min-width: min(470px, 44vw);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--workspace-line);
+  border-radius: 11px;
+  background: var(--workspace-surface-soft);
+}
+
+.analysis-quick-fact {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 2px;
+  min-height: 72px;
+  padding: 9px 12px;
+}
+
+.analysis-quick-fact + .analysis-quick-fact {
+  border-left: 1px solid var(--workspace-line);
+}
+
+.analysis-quick-fact > span,
+.analysis-quick-fact > small {
+  overflow: hidden;
+  color: var(--workspace-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-quick-fact strong {
+  overflow: hidden;
+  color: var(--workspace-ink);
+  font-family: var(--mono-font);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-quick-fact:first-child strong,
+.analysis-quick-fact:last-child strong {
+  color: var(--workspace-risk);
+}
+
+.analysis-quick-fact strong small {
+  margin-left: 3px;
+  color: currentColor;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+/* Diagnostic workspace ------------------------------------------------ */
+.analysis-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.visuals-column {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.visuals-column[data-view-mode="split"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.visuals-column[data-view-mode="split"] > .analysis-view-mode-bar,
+.visuals-column[data-view-mode="split"] > .analysis-footer-metrics {
+  grid-column: 1 / -1;
+}
+
+.analysis-view-mode-bar {
+  position: static;
+  min-height: 62px;
+  padding: 9px 10px 9px 15px;
+  border-color: var(--workspace-line);
+  border-radius: 12px;
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow-soft);
+  backdrop-filter: none;
+}
+
+.analysis-view-mode-copy > span {
+  color: var(--workspace-ink);
+  font-size: 14px;
+}
+
+.analysis-view-mode-copy > small {
+  color: var(--workspace-muted);
+  font-size: 12px;
+}
+
+.analysis-view-mode-options button {
+  min-height: 40px;
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-ink-soft);
+}
+
+.analysis-view-mode-options button:hover {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.analysis-view-mode-options button.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  color: var(--workspace-surface);
+  box-shadow: none;
+}
+
+.analysis-page.neuroflow-analysis .visualization-panel,
+.analysis-page.neuroflow-analysis .slice-precision-panel,
+.result-panel.neuroflow-telemetry,
+.analysis-footer-metrics article {
+  border-color: var(--workspace-line);
+  border-radius: 14px;
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .slice-precision-panel.is-dragging {
+  box-shadow: 0 26px 60px rgba(11, 24, 22, 0.34);
+}
+
+.slice-dock-drag-handle {
+  display: none;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-ink-soft);
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.visuals-column[data-view-mode="split"] .slice-dock-drag-handle {
+  display: inline-flex;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.visuals-column[data-view-mode="split"] .slice-precision-panel.is-dragging .slice-dock-drag-handle {
+  cursor: grabbing;
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.visuals-column[data-view-mode="split"] .slice-precision-panel > .slice-view-box {
+  height: 100%;
+  min-height: 0;
+}
+
+.visuals-column[data-view-mode="split"] .slice-image-container {
+  min-height: 0;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-model .brain-viewer-workspace {
+  height: 100%;
+  min-height: 0;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-view-box {
+  height: 100%;
+  min-height: 0;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-image-container {
+  min-height: 0;
+  flex: 1 1 0;
+}
+
+.visualization-titlebar,
+.slice-toolbar,
+.slice-controls {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+}
+
+.visualization-titlebar h3 {
+  color: var(--workspace-ink);
+}
+
+.precision-viewport {
+  background: var(--workspace-surface-strong);
+}
+
+.brain-canvas-container,
+.slice-image-container {
+  background: var(--workspace-viewer);
+}
+
+.analysis-page.neuroflow-analysis .slice-image-container {
+  overscroll-behavior: contain;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-panel,
+.slice-anatomy-panel {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-soft);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button,
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button.anatomy,
+.slice-anatomy-chip,
+.slice-mask-toggle,
+.viewer-focus-button,
+.slice-focus-button,
+.slice-zoom-tools button {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button:hover,
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button.active,
+.slice-anatomy-chip:hover,
+.slice-anatomy-chip.active,
+.slice-mask-toggle:hover,
+.slice-mask-toggle.active,
+.viewer-focus-button:hover,
+.slice-focus-button:hover,
+.slice-zoom-tools button:hover:not(:disabled) {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.slice-tab.active,
+.slice-mask-toggle.anatomy-toggle.active,
+.slice-anatomy-chip.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.slice-header {
+  color: var(--workspace-accent);
+}
+
+.slice-mask-toggle,
+.slice-anatomy-chip {
+  border-color: var(--workspace-line);
+}
+
+.slice-slider {
+  accent-color: var(--workspace-accent);
+}
+
+.analysis-page.neuroflow-analysis .layer-toggle-check.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+}
+
+.analysis-page.neuroflow-analysis .layer-toggle-swatch.intracranial,
+.analysis-page.neuroflow-analysis .anatomy-legend-swatch.wire {
+  border-color: var(--workspace-accent);
+}
+
+.analysis-page.neuroflow-analysis .scanner-line {
+  background: var(--workspace-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--workspace-accent) 58%, transparent);
+}
+
+/* Clinical evidence stays below the imaging workspace. */
+.result-panel.neuroflow-telemetry {
+  position: static;
+  top: auto;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+
+.telemetry-heading {
+  padding: 20px 22px 17px;
+  border-bottom-color: var(--workspace-line);
+}
+
+.telemetry-heading p {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.telemetry-heading h3 {
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.result-content {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+}
+
+.telemetry-primary-card,
+.telemetry-mini-grid,
+.midline-shift-card,
+.ventricle-volume-card {
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 12px;
+  background: var(--workspace-surface-soft);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--workspace-surface) 72%, transparent);
+}
+
+.telemetry-primary-card {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  background: color-mix(in srgb, var(--workspace-surface-soft) 78%, var(--workspace-accent-soft));
+}
+
+.telemetry-mini-grid {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.telemetry-mini-grid article {
+  min-height: 116px;
+  padding: 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.telemetry-mini-grid article + article {
+  border-left: 1px solid var(--workspace-line);
+}
+
+.midline-shift-card {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.ventricle-volume-stack {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ventricle-volume-card {
+  padding: 20px;
+  border-top: 3px solid color-mix(in srgb, var(--workspace-accent) 76%, var(--workspace-line));
+}
+
+.result-content.without-midline-shift .ventricle-volume-stack {
+  grid-row: 2;
+}
+
+.telemetry-card-label {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.telemetry-card-label b {
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.telemetry-value-row {
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.telemetry-value-row strong {
+  font-size: 36px;
+  letter-spacing: -0.055em;
+}
+
+.telemetry-value-row small {
+  font-size: 14px;
+}
+
+.telemetry-value-row > span {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.telemetry-mini-grid span,
+.telemetry-mini-grid small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.telemetry-mini-grid strong {
+  margin-top: 10px;
+  font-size: 25px;
+  letter-spacing: -0.035em;
+}
+
+.midline-shift-card {
+  border-color: color-mix(in srgb, var(--workspace-accent) 55%, var(--workspace-line));
+  background: var(--workspace-accent-soft);
+}
+
+.midline-shift-card.unavailable {
+  border-color: color-mix(in srgb, var(--workspace-warning) 45%, var(--workspace-line));
+  background: var(--workspace-warning-soft);
+}
+
+.midline-shift-value strong,
+.analysis-quick-fact:last-child strong {
+  color: var(--workspace-risk);
+}
+
+.ventricle-volume-heading small,
+.ventricle-volume-totals small,
+.midline-shift-heading small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.ventricle-volume-heading b,
+.midline-shift-heading b {
+  margin-top: 5px;
+  color: var(--workspace-ink);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.ventricle-volume-heading > span,
+.midline-shift-heading > span {
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.ventricle-volume-card > p {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.midline-shift-value {
+  margin-top: 14px;
+}
+
+.midline-shift-value strong {
+  font-size: 34px;
+}
+
+.midline-shift-value span {
+  font-size: 13px;
+}
+
+.midline-shift-p95 {
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.midline-shift-quality {
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.midline-shift-quality small {
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+.midline-shift-card > button {
+  min-height: 40px;
+  margin-top: 13px;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+
+.midline-shift-warnings {
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.midline-shift-warnings li {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.midline-shift-card .midline-shift-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ventricle-volume-totals {
+  grid-template-columns: 1.15fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.intracranial-volume-card .ventricle-volume-totals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.evans-index-card {
+  border-top-color: color-mix(in srgb, #f59e0b 76%, var(--workspace-line));
+}
+
+.evans-index-card .ventricle-volume-totals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.evans-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.evans-index-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--workspace-accent) 42%, var(--workspace-line));
+  border-radius: 8px;
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.evans-index-actions button:hover {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+}
+
+.ventricle-volume-totals > div {
+  padding: 15px 16px;
+  border: 1px solid color-mix(in srgb, var(--workspace-accent) 22%, var(--workspace-line));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--workspace-accent-soft) 58%, var(--workspace-surface));
+}
+
+.ventricle-volume-totals b {
+  margin-top: 8px;
+  color: var(--workspace-ink);
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+
+.ventricle-volume-totals span {
+  margin-top: 4px;
+  color: var(--workspace-muted);
+  font-size: 13px;
+}
+
+.ventricle-volume-breakdown {
+  gap: 0;
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.ventricle-volume-breakdown > div {
+  grid-template-columns: minmax(150px, 1.15fr) repeat(4, minmax(170px, 1fr));
+  gap: 12px;
+  min-width: 960px;
+  padding: 12px 14px;
+  color: var(--workspace-ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ventricle-volume-breakdown > div:not(.ventricle-volume-breakdown-header) > span {
+  font-size: 13px;
+  text-align: center;
+}
+
+.ventricle-volume-breakdown .ventricle-volume-breakdown-header {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  border-top: 0;
+  border-bottom: 1px solid var(--workspace-line-strong);
+  color: var(--workspace-muted);
+}
+
+.ventricle-volume-breakdown-header b {
+  color: var(--workspace-muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.ventricle-volume-breakdown > div:not(.ventricle-volume-breakdown-header) b {
+  color: var(--workspace-ink);
+  font-size: 14px;
+}
+
+.ventricle-volume-card .ventricle-volume-note {
+  margin-top: 13px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ventricle-surface-warning {
+  margin: 12px 0 0;
+  color: var(--workspace-warning);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Existing pages inherit the same material system -------------------- */
+.upload-workspace,
+.model-library-layout,
+.upload-panel,
+.batch-panel,
+.model-card {
+  border-color: var(--workspace-line);
+}
+
+.upload-panel,
+.batch-panel,
+.model-card {
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.clinical-setting-index {
+  border-color: var(--workspace-line);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.clinical-setting-heading h3 {
+  color: var(--workspace-ink);
+}
+
+.clinical-setting-heading p:not(.clinical-setting-index),
+.clinical-field-label {
+  color: var(--workspace-muted);
+}
+
+.clinical-select,
+.clinical-text-input {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-ink-soft);
+}
+
+.clinical-theme-option {
+  border-color: var(--workspace-line) !important;
+  background: var(--workspace-surface-soft) !important;
+  color: var(--workspace-ink-soft) !important;
+}
+
+.clinical-theme-option:hover {
+  border-color: var(--workspace-accent) !important;
+  background: var(--workspace-accent-soft) !important;
+  color: var(--workspace-accent) !important;
+}
+
+.clinical-theme-option.active {
+  border-color: var(--workspace-accent) !important;
+  background: var(--workspace-accent) !important;
+  color: var(--workspace-surface) !important;
+}
+
+.clinical-data-chip,
+.model-queue-status,
+.clinical-study-card,
+.model-item,
+.batch-case-toggle,
+.batch-analysis-panel,
+.batch-job {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.clinical-data-value,
+.clinical-volume-mark,
+.model-source-badge,
+.batch-selection-summary {
+  border-color: var(--workspace-line);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.batch-job-copy {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+
+.batch-job-error {
+  width: 100%;
+  overflow: hidden;
+  padding-left: 14px;
+  color: var(--workspace-risk);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clinical-data-chip b,
+.model-queue-status b,
+.model-info strong,
+.batch-analysis-heading h3 {
+  color: var(--workspace-ink);
+}
+
+.clinical-data-chip small,
+.model-queue-status small,
+.model-date,
+.clinical-row-index,
+.batch-analysis-heading > div:first-child > span {
+  color: var(--workspace-muted);
+}
+
+.clinical-study-card:hover,
+.clinical-study-card.active,
+.model-item:hover,
+.model-item.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.clinical-volume-slice {
+  border-color: var(--workspace-accent);
+}
+
+.clinical-volume-slice.slice-three {
+  border-color: var(--workspace-risk);
+}
+
+.clinical-icon-button,
+.delete-btn-outside {
+  border-color: color-mix(in srgb, var(--workspace-risk) 32%, var(--workspace-line));
+  background: var(--workspace-risk-soft);
+  color: var(--workspace-risk);
+}
+
+.clinical-primary-action,
+.batch-analysis-button {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  color: var(--workspace-surface);
+  box-shadow: none;
+}
+
+.clinical-primary-action:hover:not(:disabled),
+.batch-analysis-button:hover:not(:disabled) {
+  border-color: var(--workspace-ink);
+  background: var(--workspace-ink);
+  color: var(--workspace-surface);
+}
+
+.batch-analysis-heading p {
+  color: var(--workspace-accent);
+}
+
+.batch-case-toggle:hover,
+.batch-case-toggle.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+}
+
+.batch-case-toggle > span {
+  border-color: var(--workspace-line-strong);
+}
+
+.batch-case-toggle.active > span {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  box-shadow: inset 0 0 0 3px var(--workspace-accent-soft);
+}
+
+.batch-analysis-button:disabled {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-strong);
+  color: var(--workspace-muted);
+  opacity: 0.72;
+}
+
+.page-eyebrow,
+.clinical-panel-heading p,
+.clinical-workflow-step > span,
+.upload-footer-grid article > span {
+  color: var(--workspace-accent);
+}
+
+.clinical-status-chip,
+.upload-page-status,
+.clinical-empty-state {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+}
+
+.clinical-status-light {
+  background: var(--workspace-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--workspace-accent) 13%, transparent);
+}
+
+/* Readability floor for supporting clinical copy. */
+.sidebar-brand-copy small,
+.sidebar-section-heading,
+.sidebar-study-copy small,
+.sidebar-empty-study,
+.sidebar-user-copy b,
+.sidebar-user-copy small,
+.sidebar-user-avatar,
+.analysis-sync-status b,
+.analysis-sync-status small,
+.visualization-titlebar p,
+.visualization-titlebar > span,
+.hud-overlay,
+.layer-toggle-title,
+.layer-toggle-button,
+.slice-mask-toggle,
+.slice-anatomy-panel,
+.slice-anatomy-chip,
+.slice-header,
+.analysis-footer-metrics small,
+.telemetry-heading p,
+.telemetry-card-label,
+.telemetry-card-label b,
+.telemetry-value-row > span,
+.telemetry-mini-grid span,
+.telemetry-mini-grid small,
+.telemetry-card-heading small,
+.telemetry-card-heading p,
+.telemetry-empty-state span,
+.cache-notification,
+.clinical-empty-state p,
+.clinical-data-value,
+.header-notification-badge,
+.header-notification-heading span,
+.header-notification-item span,
+.batch-row-status,
+.batch-analysis-heading p,
+.batch-selection-summary span,
+.batch-job > b,
+.analysis-view-mode-options button,
+.analysis-view-mode-options b,
+.classification-header small,
+.classification-summary,
+.clinical-status-chip b,
+.clinical-status-chip small,
+.clinical-data-chip b,
+.clinical-data-chip small,
+.model-queue-status b,
+.model-queue-status small,
+.clinical-upload-copy small,
+.clinical-action-label,
+.clinical-panel-heading,
+.protocol-index,
+.clinical-protocol-item b,
+.clinical-protocol-item small,
+.clinical-workflow-step b,
+.clinical-workflow-step small,
+.clinical-workflow-step > span,
+.model-date,
+.model-source-badge,
+.clinical-row-index,
+.clinical-setting-heading p:not(.clinical-setting-index),
+.clinical-field-label,
+.info-table span,
+.page-eyebrow,
+.upload-page .upload-page-header .clinical-page-description,
+.upload-page .clinical-status-chip b,
+.upload-page .clinical-status-chip small,
+.upload-page .clinical-upload-copy small,
+.upload-page .clinical-panel-heading span,
+.upload-page .protocol-index,
+.upload-page .clinical-protocol-list b,
+.upload-page .clinical-protocol-list small,
+.upload-page .clinical-workflow-step > span,
+.upload-page .clinical-workflow-step b,
+.upload-page .clinical-workflow-step small,
+.model-source-badge,
+.analysis-quick-fact strong small,
+.visualization-panel small {
+  font-size: 12px;
+}
+
+/* Theme corrections --------------------------------------------------- */
+html[data-theme="dark"] .top-panel.workspace-topbar,
+html[data-theme="dark"] .recent-workbar,
+html[data-theme="dark"] .analysis-page.neuroflow-analysis .analysis-page-header,
+html[data-theme="dark"] .analysis-view-mode-bar,
+html[data-theme="dark"] .visualization-panel,
+html[data-theme="dark"] .slice-precision-panel,
+html[data-theme="dark"] .result-panel.neuroflow-telemetry,
+html[data-theme="dark"] .upload-page-header,
+html[data-theme="dark"] .model-page-heading,
+html[data-theme="dark"] .clinical-page-header {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
+}
+
+html[data-theme="dark"] .recent-workbar.is-collapsed {
+  background: transparent;
+}
+
+html[data-theme="dark"] .workspace-export-action,
+html[data-theme="dark"] .analysis-view-mode-options button.active,
+html[data-theme="dark"] .export-pdf-btn {
+  color: var(--workspace-canvas);
+}
+
+html[data-theme="dark"] .analysis-quick-facts,
+html[data-theme="dark"] .analysis-sync-status,
+html[data-theme="dark"] .telemetry-primary-card,
+html[data-theme="dark"] .telemetry-mini-grid,
+html[data-theme="dark"] .ventricle-volume-card {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-ink);
+}
+
+/* Responsive layout --------------------------------------------------- */
+@media (max-width: 1380px) {
+  .top-panel.workspace-topbar {
+    grid-template-columns: minmax(170px, 0.8fr) auto minmax(300px, 0.8fr);
+    gap: 10px;
+    padding-inline: 14px;
+  }
+
+  .workspace-primary-nav button {
+    padding-inline: 10px;
+  }
+
+  .workspace-header-actions .engine-status span,
+  .workspace-text-action span,
+  .workspace-fullscreen-action {
+    display: none;
+  }
+
+  .analysis-page.neuroflow-analysis .analysis-page-header {
+    grid-template-columns: minmax(240px, 0.8fr) minmax(540px, 1.2fr);
+  }
+
+  .analysis-sync-status {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .top-panel.workspace-topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .workspace-brand-copy,
+  .workspace-export-action span {
+    display: none;
+  }
+
+  .workspace-primary-nav {
+    min-width: 0;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .recent-workbar {
+    grid-template-columns: 118px minmax(0, 1fr) auto;
+  }
+
+  .analysis-page.neuroflow-analysis .analysis-page-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .analysis-header-actions {
+    justify-content: flex-start;
+  }
+
+  .analysis-quick-facts {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .result-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .telemetry-primary-card,
+  .telemetry-mini-grid,
+  .midline-shift-card,
+  .ventricle-volume-card {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .telemetry-primary-card {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .telemetry-mini-grid {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .midline-shift-card {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .ventricle-volume-stack {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-panel.workspace-topbar {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 50px 48px;
+    height: auto;
+    padding: 0 12px;
+  }
+
+  .workspace-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .workspace-header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .workspace-primary-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .workspace-primary-nav button {
+    min-height: 36px;
+    flex: 1 0 auto;
+  }
+
+  .recent-workbar {
+    flex-basis: 72px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: 72px;
+    padding: 8px 12px;
+  }
+
+  .recent-workbar-heading {
+    display: none;
+  }
+
+  .recent-workbar.is-collapsed {
+    flex-basis: 38px;
+    height: 38px;
+    padding-inline: 12px;
+  }
+
+  .upload-page,
+  .model-page,
+  .analysis-page.neuroflow-analysis {
+    padding: 10px 10px 22px;
+  }
+
+  .analysis-page.neuroflow-analysis .analysis-page-header {
+    align-items: stretch;
+    padding: 14px;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .workspace-header-actions .engine-status,
+  .header-notification-wrap,
+  .workspace-text-action span,
+  .workspace-export-action span {
+    display: none;
+  }
+
+  .workspace-text-action,
+  .workspace-export-action {
+    width: 36px;
+    padding: 0;
+  }
+
+  .recent-case {
+    min-width: 238px;
+  }
+
+  .analysis-quick-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analysis-quick-fact {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 60px;
+    align-items: center;
+  }
+
+  .analysis-quick-fact + .analysis-quick-fact {
+    border-top: 1px solid var(--workspace-line);
+    border-left: 0;
+  }
+
+  .analysis-quick-fact > small {
+    grid-column: 1;
+  }
+
+  .analysis-quick-fact strong {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .analysis-view-mode-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analysis-view-mode-options button {
+    min-height: 42px;
+    flex-direction: row;
+  }
+
+  .result-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .telemetry-primary-card,
+  .telemetry-mini-grid,
+  .midline-shift-card,
+  .ventricle-volume-card,
+  .ventricle-volume-stack {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .telemetry-mini-grid article {
+    min-height: 102px;
+  }
+
+  .ventricle-volume-totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ventricle-volume-breakdown {
+    overflow-x: visible;
+  }
+
+  .ventricle-volume-breakdown .ventricle-volume-breakdown-header {
+    display: none;
+  }
+
+  .ventricle-volume-breakdown > div:not(.ventricle-volume-breakdown-header) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    min-width: 0;
+    padding: 14px 0;
+  }
+
+  .ventricle-volume-breakdown > div:not(.ventricle-volume-breakdown-header) > span {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    text-align: right;
+  }
+
+  .ventricle-volume-breakdown > div:not(.ventricle-volume-breakdown-header) > span::before {
+    content: attr(data-label);
+    color: var(--workspace-muted);
+    font-family: var(--body-font);
+    text-align: left;
+  }
+}
+
+/* Collapsed recent cases become the compact C2 utility below the report action. */
+.recent-workbar.is-collapsed {
+  position: fixed;
+  z-index: 35;
+  top: 68px;
+  right: 24px;
+  left: auto;
+  display: block;
+  flex: none;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+.recent-workbar.is-collapsed .recent-workbar-heading,
+.recent-workbar.is-collapsed .recent-case-track {
+  display: none;
+}
+
+.recent-workbar.is-collapsed .recent-workbar-toggle {
+  width: auto;
+  min-width: 84px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 11px;
+  box-shadow: var(--workspace-shadow);
+}
+
+@media (max-width: 900px) {
+  .recent-workbar.is-collapsed {
+    top: 102px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .recent-workbar.is-collapsed {
+    right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Approved C2 spatial workspace --------------------------------------- */
+.analysis-page.neuroflow-analysis .brain-viewer-workspace {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: 218px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .brain-canvas-container {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.layer-toggle-panel {
+  position: static;
+  display: flex;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-right: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-ink-soft);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.layer-shelf-heading {
+  padding: 15px 13px 12px;
+  border-bottom: 1px solid var(--workspace-line);
+}
+
+.layer-shelf-heading span {
+  display: block;
+  color: var(--workspace-accent);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: 0.035em;
+}
+
+.layer-shelf-heading h3 {
+  margin: 3px 0 0;
+  color: var(--workspace-ink);
+  font-size: 15px;
+  font-weight: 760;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-section {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 7px;
+  padding: 12px 9px 4px;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-section + .layer-toggle-section {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--workspace-line);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-title {
+  width: auto;
+  color: var(--workspace-muted);
+  font-size: 12px;
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-list {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  overflow: visible;
+  padding: 0;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .anatomy-layer-section {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .anatomy-layer-section .mask-layer-groups {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+
+.mask-layer-groups {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.mask-layer-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--workspace-line);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--workspace-surface) 72%, transparent);
+}
+
+.mask-layer-group-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  align-items: stretch;
+}
+
+.mask-layer-group-disclosure,
+.mask-layer-group-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--workspace-ink-soft);
+}
+
+.mask-layer-group-disclosure {
+  display: grid;
+  min-width: 0;
+  min-height: 36px;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 7px;
+  text-align: left;
+}
+
+.mask-layer-group-disclosure:hover,
+.mask-layer-group-toggle:hover:not(:disabled) {
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-ink);
+}
+
+.mask-layer-group-chevron {
+  display: inline-block;
+  color: var(--workspace-muted);
+  font-size: 17px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform 140ms ease;
+}
+
+.mask-layer-group-chevron.expanded {
+  transform: rotate(90deg);
+}
+
+.mask-layer-group-label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 760;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mask-layer-group-count {
+  color: var(--workspace-muted);
+  font-family: var(--mono-font);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mask-layer-group-toggle {
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--workspace-line);
+}
+
+.mask-layer-group-toggle > span {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--workspace-line-strong);
+  border-radius: 4px;
+  background: transparent;
+}
+
+.mask-layer-group-toggle.checked > span,
+.mask-layer-group-toggle.indeterminate > span {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+}
+
+.mask-layer-group-toggle.checked > span::after {
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 4px;
+  height: 7px;
+  border: solid var(--workspace-accent-soft);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.mask-layer-group-toggle.indeterminate > span::after {
+  position: absolute;
+  top: 5px;
+  right: 2px;
+  left: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--workspace-accent-soft);
+  content: "";
+}
+
+.mask-layer-group-toggle:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.mask-layer-group-items {
+  display: grid;
+  gap: 3px;
+  padding: 4px;
+  border-top: 1px solid var(--workspace-line);
+}
+
+.mask-layer-group-items[hidden] {
+  display: none;
+}
+
+.mask-layer-item {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  grid-template-columns: 13px 9px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--workspace-muted);
+  font-size: 11px;
+  font-weight: 680;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.mask-layer-item:hover {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
+}
+
+.mask-layer-item.active {
+  border-color: var(--workspace-line);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-ink-soft);
+}
+
+.mask-layer-item-check {
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--workspace-line-strong);
+  border-radius: 4px;
+}
+
+.mask-layer-item-check.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  box-shadow: inset 0 0 0 3px var(--workspace-accent-soft);
+}
+
+.mask-layer-item-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--workspace-ink) 18%, transparent);
+}
+
+.mask-layer-item > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button,
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button.anatomy {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  grid-template-columns: 13px 9px minmax(0, 1fr);
+  gap: 7px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--workspace-muted);
+  font-size: 12px;
+  font-weight: 690;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button:hover {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface);
+  color: var(--workspace-ink);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button.active {
+  border-color: var(--workspace-line);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-ink-soft);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-check {
+  display: grid;
+  width: 13px;
+  height: 13px;
+  place-items: center;
+  border: 1px solid var(--workspace-line-strong);
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-check.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  box-shadow: inset 0 0 0 3px var(--workspace-accent-soft);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-swatch {
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--workspace-ink) 18%, transparent);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layer-shelf-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: auto;
+  padding: 10px;
+  border-top: 1px solid var(--workspace-line);
+}
+
+.layer-shelf-actions button {
+  min-height: 32px;
+  padding: 5px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 8px;
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.layer-shelf-actions button:hover {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+html[data-theme="dark"] .analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-panel {
+  border-color: var(--workspace-line);
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-ink-soft);
+}
+
+.analysis-page.neuroflow-analysis .analysis-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-top: 14px;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column,
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] {
+  --inspection-stage-height: clamp(680px, calc(100dvh - 178px), 920px);
+  position: relative;
+  display: block;
+  min-height: var(--inspection-stage-height);
+  overflow: hidden;
+  border: 1px solid var(--workspace-line);
+  border-radius: 14px;
+  background: var(--workspace-viewer);
+  box-shadow: var(--workspace-shadow);
+}
+
+.analysis-view-mode-bar {
+  position: absolute;
+  z-index: 24;
+  top: 14px;
+  right: 14px;
+  left: 232px;
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.analysis-view-mode-options {
+  display: inline-flex;
+  width: auto;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  background: rgba(26, 37, 39, 0.91);
+  pointer-events: auto;
+}
+
+.analysis-view-mode-options button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #aebbb7;
+}
+
+.analysis-view-mode-options button b,
+.analysis-view-mode-options button span {
+  font-size: 12px;
+}
+
+.analysis-view-mode-options button:hover {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e3ebe7;
+}
+
+.analysis-view-mode-options button.active {
+  border-color: transparent;
+  background: #dce7e1;
+  color: #29463d;
+}
+
+.viewer-sync-status {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  background: rgba(26, 37, 39, 0.91);
+  color: #c9d4d0;
+  font-size: 12px;
+  font-weight: 720;
+  pointer-events: auto;
+}
+
+.analysis-page.neuroflow-analysis .visualization-panel {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--workspace-viewer);
+  box-shadow: none;
+}
+
+.analysis-page.neuroflow-analysis .visualization-titlebar {
+  display: none;
+}
+
+.analysis-page.neuroflow-analysis .precision-viewport {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  background: var(--workspace-viewer);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .brain-canvas-container {
+  padding: 64px 0 0;
+  background-color: var(--workspace-viewer);
+  background-image:
+    linear-gradient(rgba(122, 148, 139, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 148, 139, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .slice-precision-panel {
+  position: absolute;
+  z-index: 18;
+  top: auto;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  width: min(48%, 650px);
+  height: min(64%, 560px);
+  min-height: 360px;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 13px;
+  background: var(--workspace-surface);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+  transform: translate3d(var(--slice-drag-x, 0px), var(--slice-drag-y, 0px), 0);
+  will-change: transform;
+}
+
+/* Keep the split-view dock internally fluid. Earlier theme layers give the
+   slice viewport a 100% minimum height and the image a 380px minimum; those
+   values overflow the bounded dock once its toolbars are included. */
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] .slice-precision-panel > .slice-view-box {
+  height: 100%;
+  min-height: 0;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] .slice-image-container {
+  min-height: 0;
+  flex: 1 1 0;
+}
+
+.analysis-page.neuroflow-analysis .analysis-footer-metrics {
+  display: none;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.is-focused {
+  min-height: var(--inspection-stage-height);
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.is-focused .visualization-panel,
+.analysis-page.neuroflow-analysis .visuals-column.is-focused .slice-precision-panel {
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  justify-self: auto;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-model .visualization-panel {
+  inset: 0;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-precision-panel {
+  position: absolute;
+  inset: 68px 22px 22px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-dock-drag-handle {
+  display: none;
+}
+
+/* 2D inspection tools -------------------------------------------------
+   Split view keeps the diagnostic image unobstructed until the clinician
+   requests its controls. Focused 2D mirrors the 3D anatomy shelf so both
+   single-image modes use the same spatial model. */
+.analysis-page.neuroflow-analysis .slice-view-box {
+  position: relative;
+}
+
+.analysis-page.neuroflow-analysis .slice-view-content {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-toggle {
+  position: absolute;
+  z-index: 22;
+  top: 9px;
+  right: 9px;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--workspace-line-strong);
+  border-radius: 8px;
+  background: var(--workspace-surface);
+  color: var(--workspace-accent);
+  font-size: 12px;
+  font-weight: 720;
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-toggle:hover,
+.analysis-page.neuroflow-analysis .slice-tools-toggle[aria-expanded="true"] {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.analysis-page.neuroflow-analysis .slice-controls-right .slice-header {
+  padding-right: 110px;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer[hidden] {
+  display: none;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] .slice-tools-drawer {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: min(218px, 72%);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border-left: 1px solid var(--workspace-line);
+  background: color-mix(in srgb, var(--workspace-surface-soft) 97%, transparent);
+  color: var(--workspace-ink-soft);
+  box-shadow: -14px 0 30px rgba(4, 14, 14, 0.22);
+}
+
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] .slice-tools-drawer[hidden] {
+  display: none;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-toolbar {
+  position: static;
+  display: flex;
+  min-height: 0;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 8px;
+  padding: 52px 10px 10px;
+  border-bottom: 1px solid var(--workspace-line);
+  background: transparent;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-tabs,
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-toolbar-actions {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-tab,
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-focus-button,
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-mask-toggle {
+  width: 100%;
+  min-height: 34px;
+  justify-content: flex-start;
+  padding: 6px 9px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 7px;
+  background: var(--workspace-surface);
+  color: var(--workspace-ink-soft);
+  font-size: 12px;
+  text-align: left;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-tab.active,
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-mask-toggle.active {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-anatomy-panel {
+  position: static;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  flex-direction: column;
+  padding: 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--workspace-muted);
+  font-size: 12px;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer .mask-layer-groups {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  padding: 0 2px 2px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.analysis-page.neuroflow-analysis .slice-tools-drawer .slice-anatomy-chip {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  justify-content: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-view-box.slice-controls-left {
+  display: grid;
+  grid-template-columns: 218px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-tools-drawer {
+  position: static;
+  display: grid;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border-right: 1px solid var(--workspace-line);
+  background: var(--workspace-surface-soft);
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-tools-drawer .slice-toolbar {
+  padding-top: 12px;
+}
+
+.analysis-page.neuroflow-analysis .visuals-column.focus-slice .slice-view-content {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.analysis-summary-ribbon {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr 1.6fr;
+  overflow: hidden;
+  border: 1px solid var(--workspace-line);
+  border-radius: 14px;
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.analysis-summary-cell {
+  min-width: 0;
+  padding: 16px;
+}
+
+.analysis-summary-cell + .analysis-summary-cell {
+  border-left: 1px solid var(--workspace-line);
+}
+
+.analysis-summary-cell h3 {
+  margin: 0 0 8px;
+  color: var(--workspace-ink);
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.analysis-summary-value {
+  display: block;
+  color: var(--workspace-ink);
+  font-family: var(--mono-font);
+  font-size: clamp(27px, 2vw, 36px);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.analysis-summary-value.risk {
+  color: var(--workspace-risk);
+}
+
+.analysis-summary-value small {
+  margin-left: 3px;
+  color: currentColor;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.analysis-summary-cell p {
+  margin: 7px 0 0;
+  color: var(--workspace-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.analysis-summary-primary,
+.analysis-summary-actions button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--workspace-line);
+  border-radius: 9px;
+  background: var(--workspace-surface-soft);
+  color: var(--workspace-ink-soft);
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.analysis-summary-primary {
+  margin-top: 10px;
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent);
+  color: var(--workspace-surface);
+}
+
+.analysis-summary-warning {
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--workspace-warning) 38%, var(--workspace-line));
+  border-radius: 9px;
+  background: var(--workspace-warning-soft);
+  color: var(--workspace-warning);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.analysis-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.analysis-summary-actions button:hover {
+  border-color: var(--workspace-accent);
+  background: var(--workspace-accent-soft);
+  color: var(--workspace-accent);
+}
+
+.analysis-detail-disclosure {
+  overflow: hidden;
+  border: 1px solid var(--workspace-line);
+  border-radius: 14px;
+  background: var(--workspace-surface);
+  box-shadow: var(--workspace-shadow-soft);
+}
+
+.analysis-detail-disclosure > summary {
+  min-height: 46px;
+  padding: 12px 16px;
+  color: var(--workspace-ink-soft);
+  font-size: 13px;
+  font-weight: 760;
+  cursor: pointer;
+}
+
+.analysis-detail-disclosure[open] > summary {
+  border-bottom: 1px solid var(--workspace-line);
+}
+
+.analysis-detail-disclosure .result-panel.neuroflow-telemetry {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 1080px) {
+  .analysis-page.neuroflow-analysis .brain-viewer-workspace {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .analysis-view-mode-bar {
+    left: 204px;
+  }
+
+  .analysis-summary-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analysis-summary-cell:nth-child(3) {
+    border-top: 1px solid var(--workspace-line);
+    border-left: 0;
+  }
+
+  .analysis-summary-cell:nth-child(4) {
+    border-top: 1px solid var(--workspace-line);
+  }
+}
+
+@media (max-width: 900px) {
+  .analysis-page.neuroflow-analysis .visuals-column,
+  .analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] {
+    --inspection-stage-height: 760px;
+  }
+
+  .analysis-page.neuroflow-analysis .brain-viewer-workspace {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .analysis-view-mode-bar {
+    left: 184px;
+  }
+
+  .viewer-sync-status {
+    display: none;
+  }
+
+  .analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .slice-precision-panel {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: min(62%, 580px);
+    height: min(58%, 520px);
+  }
+}
+
+@media (max-width: 640px) {
+  .analysis-page.neuroflow-analysis .visuals-column,
+  .analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] {
+    --inspection-stage-height: 900px;
+  }
+
+  .analysis-page.neuroflow-analysis .brain-viewer-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 236px minmax(0, 1fr);
+  }
+
+  .analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-panel {
+    grid-column: 1;
+    grid-row: 1;
+    border-right: 0;
+    border-bottom: 1px solid var(--workspace-line);
+  }
+
+  .analysis-page.neuroflow-analysis .brain-viewer-workspace .brain-canvas-container {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .analysis-view-mode-bar {
+    top: 250px;
+    left: 14px;
+  }
+
+  .analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .slice-precision-panel {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    height: 48%;
+  }
+
+  .analysis-summary-ribbon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .analysis-summary-cell + .analysis-summary-cell,
+  .analysis-summary-cell:nth-child(3),
+  .analysis-summary-cell:nth-child(4) {
+    border-top: 1px solid var(--workspace-line);
+    border-left: 0;
+  }
+}

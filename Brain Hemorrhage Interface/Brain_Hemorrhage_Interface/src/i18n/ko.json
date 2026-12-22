@@ -1,0 +1,87 @@
+{
+  "app": {
+    "title": "뇌 인터페이스"
+  },
+  "menu": {
+    "title": "메뉴",
+    "upload": "파일 업로드",
+    "analysis": "분석",
+    "models": "모델"
+  },
+  "upload": {
+    "clickBrain": "NIFTI 파일을 업로드하려면 뇌 아이콘을 클릭하세요",
+    "support": "NIFTI (.nii, .nii.gz) 형식이 지원됩니다"
+  },
+  "models": {
+    "title": "업로드된 환자 데이터",
+    "empty": "아직 환자 데이터가 없습니다"
+  },
+  "analysis": {
+    "reportTitle": "분석 보고서",
+    "voxelVolume": "복셀 부피",
+    "renderTitle": "3D 볼륨 렌더링",
+    "viewMode": "보기 모드",
+    "maskGroups": {
+      "originalAnatomy": "원본 해부 구조",
+      "midlineMeasurement": "정중선 및 변위 측정",
+      "bloodRestored": "혈액-뇌척수액 복원 결과",
+      "toggleGroup": "이 그룹의 모든 마스크 전환"
+    },
+    "dualView": "이중 보기",
+    "enlarge3D": "3D 확대",
+    "enlarge2D": "2D 확대",
+    "splitViewDescription": "3D 모델과 2D 슬라이스를 함께 확인",
+    "modelViewDescription": "3D 모델에 집중",
+    "sliceViewDescription": "2D 슬라이스에 집중",
+    "selectPatient": "먼저 환자를 선택하세요",
+    "view": "보기",
+    "mode": "모드",
+    "zoom": "줌",
+    "rotation": "회전",
+    "measure": "측정 도구",
+    "distance": "거리",
+    "exportPDF": "보고서 다운로드 (PDF)",
+    "clickStart": "시작점 클릭",
+    "clickEnd": "끝점 드래그/클릭"
+  },
+  "results": {
+    "suspectedBleeding": "의심 출혈 영역이 감지됨",
+    "noSuspectedBleeding": "이번 분석에서 의심 출혈 영역이 감지되지 않음"
+  },
+  "status": {
+    "analyzing": "분석 중...",
+    "creating3d": "3D 모델 생성 중..."
+  },
+  "button": {
+    "analyze": "분석하기"
+  },
+  "settings": {
+    "language": "언어 선택",
+    "theme": "외관 / 테마",
+    "themeDark": "다크",
+    "themeLight": "라이트",
+    "reportCustomization": "보고서 사용자 지정",
+    "hospitalName": "병원 / 기관명",
+    "hospitalPlaceholder": "예: 중앙병원",
+    "doctorName": "의사 이름",
+    "doctorPlaceholder": "예: 김철수 박사",
+    "cacheManagement": "캐시 관리",
+    "savedAnalyses": "저장된 분석",
+    "size": "크기",
+    "cachedFiles": "캐시된 파일",
+    "clearCache": "모든 캐시 지우기",
+    "saveSettings": "설정 저장",
+    "systemId": "시스템 ID",
+    "backendStatus": "백엔드 상태"
+  },
+  "alerts": {
+    "extension": ".nii 또는 .nii.gz 파일만 허용됩니다.",
+    "serverError": "서버 오류!",
+    "cacheCleared": "분석이 캐시에서 삭제되었습니다"
+  },
+  "modal": {
+    "success": "성공!",
+    "settingsSaved": "설정이 성공적으로 저장되었습니다.",
+    "cacheLoaded": "이 파일은 이전에 분석되었습니다. 캐시에서 결과를 불러왔습니다!"
+  }
+}

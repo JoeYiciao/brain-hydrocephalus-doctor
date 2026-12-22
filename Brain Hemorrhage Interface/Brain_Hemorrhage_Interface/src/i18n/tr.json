@@ -1,0 +1,103 @@
+{
+  "app": {
+    "title": "BRAIN INTERFACE"
+  },
+  "menu": {
+    "title": "Menü",
+    "upload": "Dosya Yükle",
+    "analysis": "Analizler",
+    "models": "Modeller"
+  },
+  "upload": {
+    "clickBrain": "NIFTI Dosyası Yüklemek İçin Beyin İkonuna Tıklayın",
+    "support": "NIFTI (.nii, .nii.gz) formatı desteklenir"
+  },
+  "models": {
+    "title": "Yüklenen Hasta Verileri",
+    "empty": "Henüz bir hasta verisi yüklenmedi"
+  },
+  "analysis": {
+    "reportTitle": "ANALİZ RAPORU",
+    "voxelVolume": "Voksel Hacmi",
+    "renderTitle": "3D Hacimsel Render",
+    "viewMode": "Görünüm modu",
+    "maskGroups": {
+      "originalAnatomy": "Özgün anatomik yapılar",
+      "midlineMeasurement": "Orta hat ve yer değiştirme ölçümü",
+      "bloodRestored": "Kan-su dönüşümü sonrası rekonstrüksiyon",
+      "toggleGroup": "Bu gruptaki tüm maskeleri değiştir"
+    },
+    "dualView": "Çift görünüm",
+    "enlarge3D": "3D'yi büyüt",
+    "enlarge2D": "2D'yi büyüt",
+    "splitViewDescription": "3D modeli ve 2D kesitleri birlikte inceleyin",
+    "modelViewDescription": "3D modele odaklanın",
+    "sliceViewDescription": "2D kesitlere odaklanın",
+    "selectPatient": "Önce bir hasta seçin",
+    "view": "GÖRÜNÜM",
+    "mode": "MOD",
+    "zoom": "YAKINLAŞTIRMA",
+    "rotation": "DÖNDÜRME",
+    "measure": "Ölçüm Aracı",
+    "distance": "Mesafe",
+    "exportPDF": "Raporu İndir (PDF)",
+    "clickStart": "Başlangıç noktasına tıkla",
+    "clickEnd": "Bitiş noktasına sürükle/tıkla"
+  },
+  "results": {
+    "suspectedBleeding": "Şüpheli kanama bölgesi algılandı",
+    "noSuspectedBleeding": "Bu analizde şüpheli kanama bölgesi algılanmadı"
+  },
+  "status": {
+    "analyzing": "Analiz Ediliyor...",
+    "creating3d": "3D Model Oluşturuluyor..."
+  },
+  "button": {
+    "analyze": "Analiz Et"
+  },
+  "settings": {
+    "language": "Dil Seçimi",
+    "theme": "Görünüm / Theme",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "reportCustomization": "Rapor Kişiselleştirme",
+    "hospitalName": "Hastane / Kurum Adı",
+    "hospitalPlaceholder": "Örn: Merkez Hastanesi",
+    "doctorName": "Doktor Adı Soyadı",
+    "doctorPlaceholder": "Örn: Dr. Ahmet Yılmaz",
+    "cacheManagement": "Önbellek Yönetimi",
+    "savedAnalyses": "Kaydedilmiş Analiz",
+    "size": "Boyut",
+    "cachedFiles": "Önbellekteki Dosyalar",
+    "clearCache": "Tüm Önbelleği Temizle",
+    "saveSettings": "Ayarları Kaydet",
+    "systemId": "System ID",
+    "backendStatus": "Backend Status"
+  },
+  "alerts": {
+    "extension": "Sadece .nii veya .nii.gz dosyalarına izin verilir.",
+    "serverError": "Sunucu hatası!",
+    "cacheCleared": "analiz önbellekten silindi"
+  },
+  "modal": {
+    "success": "Başarılı!",
+    "settingsSaved": "Ayarlar başarıyla kaydedildi.",
+    "cacheLoaded": "Bu dosya daha önce analiz edildi. Sonuçlar önbellekten yüklendi!"
+  },
+  "pdf": {
+    "reportTitle": "BEYIN KANAMASI ANALIZ RAPORU",
+    "patientInfo": "HASTA BILGILERI",
+    "reportNumber": "Rapor No",
+    "patientId": "Hasta ID",
+    "analysisDate": "Analiz Tarihi",
+    "doctor": "Doktor",
+    "analysisResults": "ANALIZ SONUCLARI",
+    "metric": "Metrik",
+    "value": "Deger",
+    "threshold": "Esik Degeri",
+    "visualizations": "GORSELLESTIRMELER",
+    "disclaimer": "** UYARI: Bu rapor arastirma ve egitim amacli olup, klinik karar vermede kullanilmamalidir. FDA/CE onaylanmamistir. **",
+    "noData": "Rapor olusturmak icin analiz sonuclari gerekli.",
+    "pdfError": "PDF olusturma hatasi"
+  }
+}

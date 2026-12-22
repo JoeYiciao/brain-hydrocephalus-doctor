@@ -1,0 +1,272 @@
+/* --- 3D BİLGİ EKRANI (HUD) --- */
+.hud-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    padding: 20px;
+    z-index: 10;
+    font-family: "Inter", monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.hud-top-right {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.hud-top-left {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.hud-bottom-left {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+}
+
+.hud-bottom-right {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+.skull-toggle-btn {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    pointer-events: auto;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.82);
+    color: var(--text-primary);
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.skull-toggle-btn.active {
+    border-color: rgba(103, 232, 249, 0.55);
+    background: rgba(8, 47, 73, 0.78);
+    color: #cffafe;
+}
+
+.skull-toggle-btn:hover {
+    border-color: rgba(103, 232, 249, 0.85);
+}
+
+.layer-toggle-panel {
+    position: absolute;
+    top: 50px;
+    right: 20px;
+    pointer-events: auto;
+    display: grid;
+    gap: 7px;
+    min-width: 150px;
+    max-width: 235px;
+    max-height: calc(100% - 106px);
+    overflow-y: auto;
+    padding: 10px 12px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.78);
+    color: var(--text-primary);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.layer-toggle-section {
+    display: grid;
+    gap: 7px;
+}
+
+.layer-toggle-section + .layer-toggle-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.layer-toggle-title {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.layer-toggle-button {
+    display: grid;
+    grid-template-columns: 14px 12px 1fr;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 7px;
+    background: rgba(30, 41, 59, 0.54);
+    color: var(--text-muted);
+    padding: 7px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.layer-toggle-button.active {
+    border-color: rgba(34, 211, 238, 0.48);
+    background: rgba(8, 47, 73, 0.62);
+    color: var(--text-primary);
+}
+
+.layer-toggle-button:hover {
+    border-color: rgba(34, 211, 238, 0.72);
+}
+
+.layer-toggle-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.layer-toggle-button.loading {
+    color: #d8b4fe;
+}
+
+.layer-toggle-button.anatomy {
+    grid-template-columns: 14px 12px minmax(0, 1fr);
+}
+
+.layer-toggle-button.anatomy span:last-child,
+.layer-toggle-button.load-anatomy span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.layer-toggle-check {
+    width: 11px;
+    height: 11px;
+    border: 2px solid rgba(148, 163, 184, 0.55);
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.9);
+}
+
+.layer-toggle-check.active {
+    border-color: #22d3ee;
+    background: #22d3ee;
+}
+
+.layer-toggle-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+}
+
+.layer-toggle-swatch.skull {
+    border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.layer-toggle-swatch.intracranial {
+    border-radius: 2px;
+    background: transparent !important;
+    border: 2px solid #22d3ee;
+}
+
+.anatomy-legend {
+    position: absolute;
+    right: 20px;
+    top: 52px;
+    display: grid;
+    gap: 7px;
+    min-width: 128px;
+    padding: 10px 12px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.72);
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.2;
+    backdrop-filter: blur(8px);
+}
+
+.anatomy-legend.with-layer-panel {
+    top: 205px;
+}
+
+.anatomy-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.anatomy-legend-swatch {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.anatomy-legend-swatch.wire {
+    border-radius: 2px;
+    background: transparent !important;
+    border: 2px solid #67e8f9;
+}
+
+.brain-canvas-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* --- YÜKLEME (LOADING) EKRANI --- */
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    color: white;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+    margin-right: 10px;
+}
+
+.loading-3d {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.scanner-line {
+    width: 100px;
+    height: 2px;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+    animation: scan 1.5s infinite alternate;
+    margin-bottom: 20px;
+}

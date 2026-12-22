@@ -1,0 +1,87 @@
+{
+  "app": {
+    "title": "BRAIN INTERFACE"
+  },
+  "menu": {
+    "title": "Menü",
+    "upload": "Datei hochladen",
+    "analysis": "Analysen",
+    "models": "Modelle"
+  },
+  "upload": {
+    "clickBrain": "Klicken Sie auf das Gehirn-Symbol, um eine NIFTI-Datei hochzuladen",
+    "support": "NIFTI (.nii, .nii.gz) Format wird unterstützt"
+  },
+  "models": {
+    "title": "Hochgeladene Patientendaten",
+    "empty": "Noch keine Patientendaten hochgeladen"
+  },
+  "analysis": {
+    "reportTitle": "ANALYSEBERICHT",
+    "voxelVolume": "Voxelvolumen",
+    "renderTitle": "3D-Volumenrendering",
+    "viewMode": "Ansichtsmodus",
+    "maskGroups": {
+      "originalAnatomy": "Ursprüngliche Anatomie",
+      "midlineMeasurement": "Mittellinie und Verschiebungsmessung",
+      "bloodRestored": "Rekonstruktion nach Blut-zu-Wasser",
+      "toggleGroup": "Alle Masken dieser Gruppe umschalten"
+    },
+    "dualView": "Doppelansicht",
+    "enlarge3D": "3D vergrößern",
+    "enlarge2D": "2D vergrößern",
+    "splitViewDescription": "3D-Modell und 2D-Schichten gemeinsam prüfen",
+    "modelViewDescription": "3D-Modell im Fokus",
+    "sliceViewDescription": "2D-Schichten im Fokus",
+    "selectPatient": "Bitte zuerst einen Patienten auswählen",
+    "view": "ANSICHT",
+    "mode": "MODUS",
+    "zoom": "ZOOM",
+    "rotation": "ROTATION",
+    "measure": "Messwerkzeug",
+    "distance": "Entfernung",
+    "exportPDF": "Bericht herunterladen (PDF)",
+    "clickStart": "Startpunkt klicken",
+    "clickEnd": "Endpunkt ziehen/klicken"
+  },
+  "results": {
+    "suspectedBleeding": "Verdächtiger Blutungsbereich erkannt",
+    "noSuspectedBleeding": "Bei dieser Analyse wurde kein verdächtiger Blutungsbereich erkannt"
+  },
+  "status": {
+    "analyzing": "Wird analysiert...",
+    "creating3d": "3D-Modell wird erstellt..."
+  },
+  "button": {
+    "analyze": "Analysieren"
+  },
+  "settings": {
+    "language": "Sprache",
+    "theme": "Aussehen / Theme",
+    "themeDark": "Dunkel",
+    "themeLight": "Hell",
+    "reportCustomization": "Berichtsanpassung",
+    "hospitalName": "Krankenhaus / Institution",
+    "hospitalPlaceholder": "z.B. Zentralkrankenhaus",
+    "doctorName": "Arztname",
+    "doctorPlaceholder": "z.B. Dr. Hans Müller",
+    "cacheManagement": "Cache-Verwaltung",
+    "savedAnalyses": "Gespeicherte Analysen",
+    "size": "Größe",
+    "cachedFiles": "Gespeicherte Dateien",
+    "clearCache": "Gesamten Cache löschen",
+    "saveSettings": "Einstellungen speichern",
+    "systemId": "System-ID",
+    "backendStatus": "Backend-Status"
+  },
+  "alerts": {
+    "extension": "Nur .nii oder .nii.gz Dateien sind erlaubt.",
+    "serverError": "Serverfehler!",
+    "cacheCleared": "Analysen aus dem Cache gelöscht"
+  },
+  "modal": {
+    "success": "Erfolgreich!",
+    "settingsSaved": "Einstellungen erfolgreich gespeichert.",
+    "cacheLoaded": "Diese Datei wurde bereits analysiert. Ergebnisse aus dem Cache geladen!"
+  }
+}

@@ -1,0 +1,167 @@
+﻿BRAINING Windows 快速建置指南
+============================
+
+下載與解壓縮位置（請先完成）
+--------------------------
+1. 先下載完整醫師使用版壓縮檔，將所有檔案解壓縮；不要直接在壓縮檔視窗內執行程式。
+2. 請將解壓縮後的專案根資料夾命名為 BRAINING，放在 C 槽根目錄：
+
+   C:\BRAINING
+
+   若 C 槽沒有適當空間或寫入權限，可使用 D:\BRAINING。
+   避免放在桌面、OneDrive 或多層長名稱資料夾內，以降低安裝套件與模型時路徑過長的風險。
+3. 開啟 C:\BRAINING 後，應直接看到下列檔案：
+
+   C:\BRAINING\BRAINING_Setup.exe
+   C:\BRAINING\setup.ps1
+   C:\BRAINING\start_braining.bat
+   C:\BRAINING\Brain Hemorrhage Interface\
+   C:\BRAINING\ICHSeg-main\
+
+   不要多套一層，例如 C:\BRAINING\doctor_edition\setup.ps1。
+   若多套一層，請在尚未安裝前，把裡面的整個專案資料夾移到 C 槽根目錄並改名 BRAINING。
+4. 只調整最外層資料夾名稱，內部資料夾及檔名請保持不變。
+   請選擇目前帳號可寫入的位置；請勿為此將整個應用程式長期設為系統管理員執行。
+5. 首次安裝前先決定好位置。已安裝後若搬動，原 .venv 可能無法直接沿用，請重新建置環境。
+
+模型是否下載完整
+----------------
+- ICHSeg-main\預訓練權重檔\checkpoint\fold_0 至 fold_4 各有 checkpoint_final.pth。
+- 每份約 333 MiB，總計約 1.62 GiB；若只有幾百位元組，可能下載到 Git LFS 指標而非模型本體。
+- setup.ps1 會檢查大小與 SHA-256；不要跳過模型檢查。缺檔時請取得完整發布包。
+
+支援範圍
+--------
+- Windows 10 或 Windows 11，64 位元（x64）
+- 首次建置需要網路；建置完成後可離線執行日常分析
+- NVIDIA GPU 為選配；沒有 CUDA 時會自動使用 CPU（速度較慢）
+
+前置需求
+--------
+1. 約 12 GB 可用磁碟空間（Python 套件、模型與建置暫存）
+2. 首次建置期間保持網路連線；缺少 Git／Git LFS、Python 或 Node.js 時，
+   一鍵建置器會透過 Microsoft WinGet 自動安裝，Windows 可能顯示 UAC。
+3. 若要使用 GPU：相容的 NVIDIA 顯示卡與驅動程式
+4. `brain_structures` 模型需要 TotalSegmentator 授權；非商業用途可至
+   https://backend.totalsegmentator.com/license-academic/ 免費申請。
+   授權屬個人／環境設定，絕對不要寫進 Git、設定檔或分享給他人。
+
+一鍵建置（建議）
+----------------
+1. 完成上述解壓縮，確認 C:\BRAINING\BRAINING_Setup.exe 存在。
+2. 雙擊根目錄的：
+
+   BRAINING_Setup.exe
+
+   一鍵建置器會檢查 Windows x64、磁碟空間及所有前置工具，補齊缺少的
+   工具後執行 setup.ps1。若需要 TotalSegmentator 授權，會開啟官方申請
+   頁面並以隱藏輸入收取授權碼；授權碼不會寫入 Git、log 或命令列。
+3. 建置完成後會自動啟動 BRAINING 並開啟 http://127.0.0.1:5174。
+
+PowerShell 手動建置
+-------------------
+1. 開啟 PowerShell，進入解壓縮後的專案根目錄：
+
+   Set-Location -LiteralPath "C:\BRAINING"
+
+   若使用 D 槽，改為 "D:\BRAINING"。無須切換任何開發分支。
+
+2. 若電腦尚未安裝 Git／Git LFS、Python 3.11–3.13 或 Node.js LTS，請先
+   安裝它們；也可以改用上方的 BRAINING_Setup.exe 自動補齊。
+
+3. 執行建置：
+
+   powershell -ExecutionPolicy Bypass -File .\setup.ps1
+
+   setup.ps1 會：
+   - 安全停止由本專案啟動且身分仍吻合的 BRAINING 程序，避免 Windows 檔案鎖
+   - Git 副本透過 LFS 取得 ICHSeg 模型；無 .git 的本地發布包使用已附權重
+   - 逐一核對五個模型的檔案大小與 SHA-256（首次可能需要數分鐘）
+   - 建立專案內的 .venv
+   - 自動選擇 CPU 或 CUDA PyTorch
+   - 依 requirements-lock.txt 安裝固定版本的後端套件與鎖定的前端套件
+   - 從 TotalSegmentator registry 驗證本專案需要的任務名稱
+   - 下載本專案使用的 TotalSegmentator 公開權重
+   - 驗證 ICHSeg 模型可讀取
+
+   若這台電腦尚未設定 TotalSegmentator 授權，setup 會在安裝好工具後
+   停止並顯示操作提示。取得以 aca_ 開頭的授權碼後執行：
+
+   .\.venv\Scripts\totalseg_set_license.exe -l aca_你的授權碼
+
+   顯示 License has been successfully saved 後，重新執行 setup.ps1。
+
+4. 啟動：
+
+   .\start_braining.bat
+
+   啟動後會出現 BRAINING Backend 與 BRAINING Frontend 兩個終端機，分別
+   顯示即時後端與前端輸出。關閉其中一個終端機會停止對應服務。
+   重複執行不會再開一組服務；啟動器會沿用已記錄的程序。
+
+   要一次停止前後端，雙擊或執行：
+
+   .\stop_braining.bat
+
+   若只有一半服務存活，先執行 stop_braining.bat，再重新啟動。
+
+5. 瀏覽器開啟：
+
+   http://127.0.0.1:5174
+
+只檢查、不安裝
+--------------
+若要先確認前置工具與模型是否齊全：
+
+   powershell -ExecutionPolicy Bypass -File .\setup.ps1 -CheckOnly
+
+此模式只做快速大小檢查；正式 setup 會做完整 SHA-256 驗證。
+
+若要連 CPU／CUDA requirements 選擇一起檢查，但仍不建立環境：
+
+   powershell -ExecutionPolicy Bypass -File .\setup.ps1 -PlanOnly -TorchVariant CPU
+
+強制指定 PyTorch 類型
+--------------------
+自動偵測通常已足夠。需要手動指定時：
+
+   powershell -ExecutionPolicy Bypass -File .\setup.ps1 -TorchVariant CPU
+   powershell -ExecutionPolicy Bypass -File .\setup.ps1 -TorchVariant CUDA
+
+驗證專案
+--------
+完成建置後執行：
+
+   powershell -ExecutionPolicy Bypass -File .\scripts\verify-project.ps1
+
+清理可重新產生的本機產物
+------------------------
+先預覽，不會刪除：
+
+   .\.venv\Scripts\python.exe .\scripts\portable_project.py clean
+
+確認後實際清除已分類的建置／快取產物：
+
+   .\.venv\Scripts\python.exe .\scripts\portable_project.py clean --apply
+
+常見問題
+--------
+- 雙擊 start_braining.bat 顯示 Python environment is missing：先雙擊
+  BRAINING_Setup.exe，或用 PowerShell 執行 setup.ps1。
+- 前後端終端機：Backend 顯示 API／推論輸出，Frontend 顯示 Vite 輸出；
+  使用 stop_braining.bat 可一次安全停止兩者。
+- 找不到 WinGet：一鍵建置器會嘗試重新註冊 Microsoft App Installer；
+  若仍失敗，會開啟官方安裝頁面，完成後重新雙擊 EXE。
+- Windows SmartScreen 顯示未知發行者：此專題 EXE 尚未使用商業憑證簽章。
+  可先在 PowerShell 執行 Get-FileHash .\BRAINING_Setup.exe -Algorithm SHA256，
+  與 config\windows-bootstrap.json 的 bootstrap_exe_sha256 比對；或改用上方
+  setup.ps1 手動流程。
+- Missing prerequisite：安裝訊息指出的 Git、Git LFS、Python 或 Node.js，重開 PowerShell 後再試。
+- Portable project assets are incomplete：執行 git lfs install、git lfs pull，再執行 setup.ps1。
+- CUDA 安裝或執行失敗：改用 -TorchVariant CPU 重新執行 setup.ps1。
+- TotalSegmentator 下載中斷：保持網路連線後重跑 setup.ps1；已完成的檔案會保留。
+- npm 顯示 EPERM／unlink：新版 setup 會先停止已記錄的 BRAINING 程序再安裝；
+  若仍失敗，關閉使用此專案目錄的編輯器或防毒掃描後重跑。
+- TotalSegmentator license 錯誤：依上方連結申請／確認授權，重新執行
+  totalseg_set_license.exe；不要把授權碼上傳到分支。
+- 目錄可放在任意磁碟，也可包含空白與中文；不要把專案放在需要系統管理員權限才能寫入的位置。

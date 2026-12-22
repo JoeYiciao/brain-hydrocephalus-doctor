@@ -1,0 +1,660 @@
+/* -------------------------------------------------------------------------
+   NEUROFLOW 2 — calm diagnostic workspace
+
+   This final layer keeps the established component and interaction contract,
+   but gives the workbench a quieter Morandi medical palette, larger diagnostic
+   surfaces and readable clinical typography. It intentionally loads last.
+   ------------------------------------------------------------------------- */
+
+:root,
+[data-theme="light"] {
+  --nf-canvas: #f1f0eb;
+  --nf-canvas-grid: rgba(83, 108, 101, 0.055);
+  --nf-surface: #fbfaf7;
+  --nf-surface-raised: #ffffff;
+  --nf-surface-muted: #e9eeea;
+  --nf-surface-soft: #f4f6f2;
+  --nf-ink: #283d39;
+  --nf-ink-soft: #435b55;
+  --nf-muted: #536762;
+  --nf-faint: #748680;
+  --nf-line: #d6ddd8;
+  --nf-line-strong: #bdc9c3;
+  --nf-sage: #6f9087;
+  --nf-sage-strong: #3d6259;
+  --nf-sage-soft: #dfe9e4;
+  --nf-blue: #365f6b;
+  --nf-blue-soft: #e4ecee;
+  --nf-risk: #8e4247;
+  --nf-risk-soft: #f4e5e3;
+  --nf-warning: #684b20;
+  --nf-warning-soft: #f3ecdc;
+  --nf-shadow: 0 16px 38px rgba(56, 75, 69, 0.09);
+  --nf-shadow-soft: 0 7px 20px rgba(56, 75, 69, 0.06);
+  --nf-focus: #315f74;
+  --nf-focus-contrast: #f8faf8;
+  --clinical-font: "Segoe UI Variable", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --mono-font: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --bg-app: var(--nf-canvas);
+  --bg-panel: var(--nf-surface);
+  --bg-header: rgba(251, 250, 247, 0.92);
+  --bg-sidebar: #e9ece7;
+  --primary-blue: var(--nf-sage);
+  --accent-cyan: var(--nf-blue);
+  --text-main: var(--nf-ink);
+  --text-muted: var(--nf-muted);
+  --border-color: var(--nf-line);
+  --danger-red: var(--nf-risk);
+  --safe-green: #538a73;
+}
+
+[data-theme="dark"] {
+  --nf-canvas: #16201e;
+  --nf-canvas-grid: rgba(176, 206, 196, 0.045);
+  --nf-surface: #1c2926;
+  --nf-surface-raised: #24332f;
+  --nf-surface-muted: #2a3935;
+  --nf-surface-soft: #202e2a;
+  --nf-ink: #e8eeeb;
+  --nf-ink-soft: #c2d0cb;
+  --nf-muted: #9bada7;
+  --nf-faint: #748a83;
+  --nf-line: #344740;
+  --nf-line-strong: #4a6159;
+  --nf-sage: #91b5aa;
+  --nf-sage-strong: #b0cec5;
+  --nf-sage-soft: #30453f;
+  --nf-blue: #8cabb3;
+  --nf-blue-soft: #2b3e42;
+  --nf-risk: #df8987;
+  --nf-risk-soft: #432f2e;
+  --nf-warning: #d3b174;
+  --nf-warning-soft: #3c3528;
+  --nf-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+  --nf-shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.17);
+  --nf-focus: #b7ddd2;
+  --nf-focus-contrast: #16201e;
+  --bg-app: var(--nf-canvas);
+  --bg-panel: var(--nf-surface);
+  --bg-header: rgba(28, 41, 38, 0.92);
+  --bg-sidebar: #192522;
+  --primary-blue: var(--nf-sage);
+  --accent-cyan: var(--nf-blue);
+  --text-main: var(--nf-ink);
+  --text-muted: var(--nf-muted);
+  --border-color: var(--nf-line);
+  --danger-red: var(--nf-risk);
+  --safe-green: #78b498;
+}
+
+html,
+body,
+#root {
+  background: var(--nf-canvas);
+  color: var(--nf-ink);
+  font-family: var(--clinical-font);
+  letter-spacing: -0.012em;
+}
+
+body { font-size: 15px; }
+
+button,
+input,
+select,
+textarea { font-family: inherit; }
+
+button { transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 120ms ease; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--nf-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--nf-focus-contrast);
+}
+
+.analysis-view-mode-options button:focus-visible {
+  outline: 3px solid var(--nf-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--nf-focus-contrast);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--nf-muted) 45%, transparent); background-clip: padding-box; }
+
+/* Application shell ---------------------------------------------------- */
+.app-container {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  grid-template-columns: 228px minmax(0, 1fr);
+  grid-template-rows: 68px minmax(0, 1fr);
+  border: 0;
+  border-radius: 0;
+  background: var(--nf-canvas);
+  box-shadow: none;
+}
+
+.app-container:has(.sidebar.is-collapsed) { grid-template-columns: 68px minmax(0, 1fr); }
+
+.sidebar {
+  padding: 18px 13px 14px;
+  border-right: 1px solid var(--nf-line);
+  border-radius: 0;
+  background: var(--bg-sidebar);
+}
+
+.sidebar-brand-mark {
+  border-color: var(--nf-line-strong);
+  border-radius: 9px;
+  background: var(--nf-surface);
+  color: var(--nf-sage-strong);
+  box-shadow: none;
+}
+
+.sidebar-brand-mark::after { border-color: var(--bg-sidebar); background: var(--nf-risk); }
+.sidebar-brand-copy,
+.sidebar-brand-copy b { color: var(--nf-ink); }
+.sidebar-brand-copy { font-size: 14px; letter-spacing: -0.035em; }
+.sidebar-brand-copy small { color: var(--nf-muted); font-family: var(--mono-font); font-size: 11px; letter-spacing: 0.08em; }
+
+.sidebar-navigation { gap: 7px; margin-top: 28px; }
+.sidebar-nav-item {
+  min-height: 44px;
+  border-radius: 9px;
+  color: var(--nf-ink-soft);
+  font-size: 14px;
+  font-weight: 650;
+}
+.sidebar-nav-item:hover { background: color-mix(in srgb, var(--nf-surface) 62%, transparent); color: var(--nf-sage-strong); }
+.sidebar-nav-item.active {
+  border-color: var(--nf-line-strong);
+  background: var(--nf-surface);
+  color: var(--nf-sage-strong);
+  box-shadow: var(--nf-shadow-soft);
+}
+.sidebar-nav-item.active::before { top: 10px; bottom: 10px; left: -1px; background: var(--nf-sage); }
+
+.sidebar-recent-section { border-top-color: var(--nf-line); }
+.sidebar-section-heading { color: var(--nf-muted); font-family: var(--mono-font); font-size: 11px; }
+.sidebar-study { min-height: 52px; border-radius: 9px; }
+.sidebar-study:hover,
+.sidebar-study.active { border-color: var(--nf-line); background: color-mix(in srgb, var(--nf-surface) 80%, transparent); box-shadow: none; }
+.sidebar-study-icon { border-color: var(--nf-line); background: var(--nf-surface); color: var(--nf-sage-strong); }
+.sidebar-study-copy b { color: var(--nf-ink-soft); font-size: 12px; }
+.sidebar-study-copy small,
+.sidebar-empty-study { color: var(--nf-muted); font-family: var(--mono-font); font-size: 11px; }
+.sidebar-footer { border-top-color: var(--nf-line); }
+.sidebar-user-avatar { background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+.sidebar-user-copy b { color: var(--nf-ink-soft); font-size: 12px; }
+.sidebar-user-copy small { color: var(--nf-muted); font-size: 11px; }
+
+.top-panel {
+  height: 68px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--nf-line);
+  border-radius: 0;
+  background: var(--bg-header);
+  backdrop-filter: blur(18px);
+}
+.header-context { color: var(--nf-muted); font-size: 12px; }
+.header-context strong { color: var(--nf-ink-soft); font-size: 14px; }
+.engine-status { border-color: var(--nf-line); background: var(--nf-surface-soft); color: var(--nf-sage-strong); font-size: 12px; }
+.header-icon-button,
+.sidebar-collapse-button { color: var(--nf-muted); }
+.header-icon-button:hover,
+.sidebar-collapse-button:hover { border-color: var(--nf-line); background: var(--nf-surface-soft); color: var(--nf-sage-strong); }
+
+.content-area {
+  background-color: var(--nf-canvas);
+  background-image:
+    linear-gradient(var(--nf-canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nf-canvas-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Analysis header ------------------------------------------------------ */
+.analysis-page.neuroflow-analysis {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 20px 28px;
+  overflow: auto;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+
+.analysis-page.neuroflow-analysis .analysis-page-header {
+  display: flex;
+  min-height: 104px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 2px 18px;
+  border-bottom: 1px solid var(--nf-line);
+}
+
+.analysis-kicker,
+.telemetry-heading p,
+.visualization-titlebar p {
+  color: var(--nf-sage-strong);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.analysis-page-header h2 { color: var(--nf-ink); font-size: clamp(26px, 2vw, 34px); font-weight: 720; letter-spacing: -0.045em; line-height: 1.1; }
+.analysis-study-meta { margin-top: 9px; color: var(--nf-muted); font-family: var(--mono-font); font-size: 12px; line-height: 1.5; }
+.analysis-study-meta span { color: var(--nf-line-strong); }
+
+.analysis-sync-status {
+  min-width: min(310px, 30vw);
+  gap: 11px;
+  padding: 11px 13px;
+  border: 1px solid var(--nf-line);
+  border-radius: 11px;
+  background: var(--nf-surface);
+  box-shadow: none;
+}
+.analysis-sync-status > span { width: 31px; height: 31px; border-color: var(--nf-line); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+.analysis-sync-status b { color: var(--nf-ink-soft); font-size: 12px; }
+.analysis-sync-status small { margin-top: 2px; color: var(--nf-muted); font-family: var(--mono-font); font-size: 12px; }
+
+/* Main diagnostic workspace ------------------------------------------- */
+.analysis-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 370px);
+  align-items: start;
+  gap: 18px;
+  padding-top: 18px;
+}
+
+.visuals-column { gap: 16px; }
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 16px;
+}
+
+.analysis-view-mode-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  min-height: 72px;
+  gap: 22px;
+  padding: 12px 13px 12px 18px;
+  border: 1px solid var(--nf-line-strong);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--nf-surface) 94%, transparent);
+  box-shadow: var(--nf-shadow-soft);
+  backdrop-filter: blur(18px);
+}
+.analysis-view-mode-copy > span { color: var(--nf-ink); font-size: 15px; font-weight: 720; }
+.analysis-view-mode-copy > small { color: var(--nf-muted); font-size: 12px; }
+.analysis-view-mode-options { gap: 7px; }
+.analysis-view-mode-options button {
+  min-height: 44px;
+  padding: 7px 12px 7px 8px;
+  border-color: var(--nf-line);
+  border-radius: 9px;
+  background: var(--nf-surface-soft);
+  color: var(--nf-ink-soft);
+  font-size: 12px;
+  font-weight: 680;
+}
+.analysis-view-mode-options button:hover { border-color: var(--nf-sage); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+.analysis-view-mode-options button.active { border-color: var(--nf-sage-strong); background: var(--nf-sage-strong); color: #f7faf8; box-shadow: 0 5px 14px color-mix(in srgb, var(--nf-sage) 24%, transparent); }
+.analysis-view-mode-options b { border-radius: 5px; background: color-mix(in srgb, var(--nf-sage) 12%, transparent); font-size: 12px; }
+
+.visualization-panel,
+.slice-precision-panel,
+.result-panel.neuroflow-telemetry,
+.analysis-footer-metrics article {
+  border: 1px solid var(--nf-line);
+  border-radius: 16px;
+  background: var(--nf-surface);
+  box-shadow: var(--nf-shadow-soft);
+}
+
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .visualization-panel,
+.analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .slice-precision-panel {
+  min-height: clamp(620px, 68vh, 780px);
+}
+
+.visualization-panel { min-height: 620px; }
+.visualization-titlebar {
+  min-height: 66px;
+  padding: 11px 14px 10px 16px;
+  border-bottom-color: var(--nf-line);
+  background: var(--nf-surface);
+}
+.visualization-titlebar p { margin-bottom: 3px; font-size: 12px; }
+.visualization-titlebar h3 { color: var(--nf-ink); font-size: 17px; font-weight: 700; }
+.visualization-title-actions > span { color: var(--nf-muted); font-size: 12px; }
+.visualization-title-actions > span.is-live { color: #346a54; }
+.viewer-focus-button,
+.slice-focus-button,
+.slice-zoom-tools button {
+  border-color: var(--nf-line);
+  background: var(--nf-surface-soft);
+  color: var(--nf-ink-soft);
+}
+.viewer-focus-button:hover,
+.slice-focus-button:hover,
+.slice-zoom-tools button:hover:not(:disabled) { border-color: var(--nf-sage); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+
+.precision-viewport { padding: 9px; background: var(--nf-surface-muted); }
+.brain-canvas-container { min-height: 440px; border-color: color-mix(in srgb, var(--nf-blue) 32%, transparent); border-radius: 11px; }
+.hud-overlay { font-family: var(--mono-font); font-size: 12px; }
+.layer-toggle-panel { border-color: var(--nf-line); border-radius: 10px; background: var(--nf-surface-soft); color: var(--nf-ink-soft); box-shadow: none; }
+.layer-toggle-title { color: var(--nf-muted); font-size: 12px; }
+
+/* 3D layer controls mirror the compact, horizontally scrollable 2D list. */
+.analysis-page.neuroflow-analysis .brain-viewer-workspace {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-panel {
+  grid-row: 1;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  padding: 10px 13px;
+  overflow: hidden;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .brain-canvas-container { grid-row: 2; }
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-section {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-title {
+  width: auto;
+  grid-column: auto;
+  white-space: nowrap;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-section + .layer-toggle-section {
+  margin-top: 0;
+  padding-top: 8px;
+  border-top-color: var(--nf-line);
+}
+
+.layer-toggle-list {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1px 2px 4px;
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button,
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button.anatomy {
+  width: max-content;
+  min-width: max-content;
+  min-height: 31px;
+  flex: 0 0 auto;
+  grid-template-columns: 8px max-content;
+  gap: 6px;
+  padding: 5px 8px;
+  border-color: var(--nf-line);
+  border-radius: 7px;
+  background: var(--nf-surface);
+  color: var(--nf-ink-soft);
+  font-size: 12px;
+  line-height: 1.25;
+  text-wrap: nowrap;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button:hover,
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button.active {
+  border-color: var(--nf-sage);
+  background: var(--nf-sage-soft);
+  color: var(--nf-sage-strong);
+  box-shadow: none;
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button.active:focus-visible {
+  box-shadow: 0 0 0 7px var(--nf-focus-contrast);
+}
+
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-check { display: none; }
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-swatch {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--nf-surface-raised) 75%, transparent);
+}
+.analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-button > span:last-child {
+  overflow: visible;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* 2D controls ---------------------------------------------------------- */
+.slice-view-box { border-radius: 15px; }
+.slice-toolbar { min-height: 58px; padding: 0 13px; border-bottom-color: var(--nf-line); background: var(--nf-surface); }
+.slice-tab { min-height: 57px; padding: 0 13px; color: var(--nf-muted); font-size: 12px; font-weight: 650; }
+.slice-tab:hover { color: var(--nf-sage-strong); }
+.slice-tab.active { border-bottom-color: var(--nf-sage); color: var(--nf-sage-strong); }
+.slice-mask-toggle { min-height: 34px; padding: 7px 9px; border-color: var(--nf-line); border-radius: 7px; background: var(--nf-surface-soft); color: var(--nf-ink-soft); font-size: 12px; }
+.slice-mask-toggle:hover { border-color: var(--nf-sage); }
+.slice-mask-toggle.active { border-color: var(--nf-sage); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+.slice-mask-toggle.anatomy-toggle.active { border-color: color-mix(in srgb, var(--nf-risk) 38%, var(--nf-line)); background: var(--nf-risk-soft); color: var(--nf-risk); }
+.slice-anatomy-panel { padding: 10px 13px; border-bottom-color: var(--nf-line); background: var(--nf-surface-soft); color: var(--nf-muted); font-size: 12px; }
+.slice-anatomy-list { gap: 6px; margin-top: 7px; scrollbar-width: thin; }
+.slice-anatomy-chip { min-height: 31px; padding: 5px 8px; border-color: var(--nf-line); border-radius: 7px; background: var(--nf-surface); color: var(--nf-ink-soft); font-size: 12px; }
+.slice-anatomy-chip:hover,
+.slice-anatomy-chip.active { border-color: var(--nf-sage); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+.slice-header { min-height: 52px; padding: 10px 13px; background: var(--nf-surface-soft); color: var(--nf-ink-soft); font-size: 12px; }
+.slice-zoom-value { color: var(--nf-ink-soft); font-size: 12px; }
+.slice-image-container { min-height: 420px; background: #17282c; }
+.slice-controls { min-height: 52px; padding: 12px 14px; border-top-color: var(--nf-line); background: var(--nf-surface); }
+.slice-slider { height: 4px; background: var(--nf-line-strong); accent-color: var(--nf-sage); }
+
+/* Study metrics -------------------------------------------------------- */
+.analysis-footer-metrics { gap: 10px; }
+.analysis-footer-metrics article { min-height: 68px; gap: 11px; padding: 11px 12px; border-radius: 11px; box-shadow: none; }
+.metric-icon { width: 34px; height: 34px; border-color: var(--nf-line); border-radius: 8px; background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+.metric-icon svg { width: 16px; height: 16px; }
+.analysis-footer-metrics small { color: var(--nf-muted); font-family: var(--mono-font); font-size: 12px; }
+.analysis-footer-metrics b { margin-top: 4px; color: var(--nf-ink-soft); font-size: 13px; }
+.analysis-footer-metrics article.attention .metric-icon { border-color: color-mix(in srgb, var(--nf-risk) 30%, var(--nf-line)); background: var(--nf-risk-soft); color: var(--nf-risk); }
+
+/* Results and evidence ------------------------------------------------- */
+.result-panel.neuroflow-telemetry {
+  top: 18px;
+  max-height: calc(100dvh - 104px);
+  overflow: auto;
+  border-radius: 16px;
+  background: var(--nf-surface);
+  box-shadow: var(--nf-shadow-soft);
+}
+.telemetry-heading { padding: 18px 18px 15px; border-bottom-color: var(--nf-line); }
+.telemetry-heading p { margin-bottom: 5px; font-size: 12px; }
+.telemetry-heading h3 { color: var(--nf-ink); font-size: 17px; }
+.result-content { display: grid; gap: 0; padding: 0 16px 16px; }
+.telemetry-primary-card,
+.telemetry-mini-grid article {
+  padding: 17px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--nf-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.telemetry-card-label { color: var(--nf-muted); font-family: var(--mono-font); font-size: 12px; }
+.telemetry-card-label b { padding: 4px 7px; background: var(--nf-sage-soft); color: var(--nf-sage-strong); font-size: 12px; }
+.telemetry-card-label b.risk { background: var(--nf-risk-soft); color: var(--nf-risk); }
+.telemetry-value-row { margin-top: 11px; }
+.telemetry-value-row strong { color: var(--nf-ink); font-family: var(--mono-font); font-size: 34px; font-weight: 620; letter-spacing: -0.055em; }
+.telemetry-value-row small { color: var(--nf-muted); font-size: 13px; }
+.telemetry-value-row > span { color: var(--nf-sage-strong); font-size: 13px; }
+.telemetry-mini-grid { gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--nf-line); }
+.telemetry-mini-grid article { min-height: 82px; padding: 12px; border: 1px solid var(--nf-line); border-radius: 10px; background: var(--nf-surface-soft); }
+.telemetry-mini-grid span,
+.telemetry-mini-grid small { color: var(--nf-muted); font-size: 12px; }
+.telemetry-mini-grid strong { color: var(--nf-ink); font-size: 21px; }
+.telemetry-card-heading small { color: var(--nf-muted); font-size: 12px; }
+.telemetry-card-heading b { margin-top: 4px; color: var(--nf-ink-soft); font-size: 14px; }
+.telemetry-card-heading p { color: var(--nf-muted); font-size: 13px; }
+
+.midline-shift-card {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.midline-shift-card { border: 1px solid color-mix(in srgb, var(--nf-sage) 55%, var(--nf-line)); background: var(--nf-sage-soft); }
+.midline-shift-card.unavailable { border-color: color-mix(in srgb, var(--nf-warning) 45%, var(--nf-line)); background: var(--nf-warning-soft); }
+.midline-shift-heading small,
+.midline-shift-note { color: var(--nf-muted); font-size: 12px; line-height: 1.55; }
+.midline-shift-heading b { color: var(--nf-ink); font-size: 14px; }
+.midline-shift-heading > span { padding: 4px 7px; background: color-mix(in srgb, var(--nf-surface) 54%, transparent); color: var(--nf-sage-strong); font-size: 12px; }
+.midline-shift-value { margin-top: 14px; }
+.midline-shift-value strong { color: var(--nf-ink); font-size: 32px; }
+.midline-shift-value span { color: var(--nf-risk); font-size: 13px; }
+.midline-shift-p95 { margin-top: 7px; color: var(--nf-muted); font-size: 12px; }
+.midline-shift-quality { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.midline-shift-quality small { padding: 4px 7px; border: 1px solid var(--nf-line); border-radius: 999px; background: var(--nf-surface); color: var(--nf-ink-soft); font-size: 11px; line-height: 1.3; }
+.midline-shift-card > button { width: 100%; min-height: 40px; justify-content: center; margin-top: 13px; border-color: var(--nf-sage); border-radius: 8px; background: var(--nf-surface); color: var(--nf-sage-strong); font-size: 13px; font-weight: 650; }
+.midline-shift-card > button:hover { background: var(--nf-sage-strong); color: #f7faf8; }
+.midline-shift-warnings { gap: 7px; margin-top: 13px; }
+.midline-shift-warnings li { color: var(--nf-warning); font-size: 13px; line-height: 1.55; }
+.export-pdf-btn { min-height: 44px; margin-top: 14px; border-color: var(--nf-sage-strong); border-radius: 9px; background: var(--nf-sage-strong); box-shadow: none; color: #f7faf8; font-size: 13px; }
+.export-pdf-btn:hover { border-color: var(--nf-ink-soft); background: var(--nf-ink-soft); }
+
+/* Dark material corrections ------------------------------------------- */
+html[data-theme="dark"] .app-container,
+html[data-theme="dark"] .analysis-page,
+html[data-theme="dark"] .content-area { background-color: var(--nf-canvas); }
+html[data-theme="dark"] .analysis-page { background: transparent; }
+html[data-theme="dark"] .sidebar { background: var(--bg-sidebar); }
+html[data-theme="dark"] .top-panel { background: var(--bg-header); }
+html[data-theme="dark"] .analysis-page-header h2,
+html[data-theme="dark"] .visualization-titlebar h3,
+html[data-theme="dark"] .telemetry-heading h3,
+html[data-theme="dark"] .midline-shift-heading b { color: var(--nf-ink); }
+html[data-theme="dark"] .visualization-titlebar,
+html[data-theme="dark"] .visualization-title-actions > span { color: var(--nf-muted); }
+html[data-theme="dark"] .hud-overlay { color: var(--nf-sage-strong); }
+html[data-theme="dark"] .brain-viewer-workspace .layer-toggle-panel { border-color: var(--nf-line); background: var(--nf-surface-soft); color: var(--nf-ink-soft); }
+html[data-theme="dark"] .visualization-panel,
+html[data-theme="dark"] .slice-precision-panel,
+html[data-theme="dark"] .result-panel.neuroflow-telemetry,
+html[data-theme="dark"] .analysis-footer-metrics article,
+html[data-theme="dark"] .visualization-titlebar,
+html[data-theme="dark"] .slice-toolbar,
+html[data-theme="dark"] .slice-controls { border-color: var(--nf-line); background: var(--nf-surface); }
+html[data-theme="dark"] .analysis-view-mode-bar { border-color: var(--nf-line-strong); background: color-mix(in srgb, var(--nf-surface-raised) 94%, transparent); }
+html[data-theme="dark"] .analysis-view-mode-options button { border-color: var(--nf-line); background: var(--nf-surface-soft); color: var(--nf-ink-soft); }
+html[data-theme="dark"] .analysis-view-mode-options button:hover { border-color: var(--nf-sage); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+html[data-theme="dark"] .analysis-view-mode-options button.active { border-color: var(--nf-sage); background: var(--nf-sage); color: #16201e; }
+html[data-theme="dark"] .slice-anatomy-panel,
+html[data-theme="dark"] .slice-header { border-color: var(--nf-line); background: var(--nf-surface-soft); color: var(--nf-muted); }
+html[data-theme="dark"] .slice-anatomy-chip,
+html[data-theme="dark"] .slice-mask-toggle,
+html[data-theme="dark"] .viewer-focus-button,
+html[data-theme="dark"] .slice-focus-button,
+html[data-theme="dark"] .slice-zoom-tools button { border-color: var(--nf-line); background: var(--nf-surface-raised); color: var(--nf-ink-soft); }
+html[data-theme="dark"] .slice-anatomy-chip:hover,
+html[data-theme="dark"] .slice-anatomy-chip.active,
+html[data-theme="dark"] .slice-mask-toggle:hover,
+html[data-theme="dark"] .slice-mask-toggle.active { border-color: var(--nf-sage); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+html[data-theme="dark"] .brain-viewer-workspace .layer-toggle-button,
+html[data-theme="dark"] .brain-viewer-workspace .layer-toggle-button.anatomy { border-color: var(--nf-line); background: var(--nf-surface-raised); color: var(--nf-ink-soft); }
+html[data-theme="dark"] .brain-viewer-workspace .layer-toggle-button:hover,
+html[data-theme="dark"] .brain-viewer-workspace .layer-toggle-button.active { border-color: var(--nf-sage); background: var(--nf-sage-soft); color: var(--nf-sage-strong); }
+html[data-theme="dark"] .telemetry-primary-card { border-color: var(--nf-line); background: transparent; }
+html[data-theme="dark"] .telemetry-mini-grid article { border-color: var(--nf-line); background: var(--nf-surface-raised); }
+html[data-theme="dark"] .midline-shift-card { border-color: var(--nf-sage); background: var(--nf-sage-soft); }
+html[data-theme="dark"] .midline-shift-quality small { border-color: var(--nf-line); background: var(--nf-surface-raised); color: var(--nf-ink-soft); }
+html[data-theme="dark"] .visualization-title-actions > span.is-live { color: #91c8ad; }
+html[data-theme="dark"] .export-pdf-btn,
+html[data-theme="dark"] .midline-shift-card > button:hover { color: var(--nf-canvas); }
+
+/* Responsive composition ---------------------------------------------- */
+@media (max-width: 1500px) {
+  .analysis-workspace { grid-template-columns: minmax(0, 1fr); }
+  .result-panel.neuroflow-telemetry { position: static; max-height: none; }
+  .result-content { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px; }
+  .telemetry-primary-card,
+  .telemetry-mini-grid,
+  .midline-shift-card,
+  .analysis-actions { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--nf-line); border-radius: 12px; background: var(--nf-surface-soft); }
+  .telemetry-primary-card { grid-column: 1; grid-row: 1; }
+  .telemetry-mini-grid { grid-column: 1; grid-row: 2; }
+  .midline-shift-card { grid-column: 3; grid-row: 2 / span 2; }
+  .telemetry-mini-grid { align-content: start; }
+  .analysis-actions { display: flex; grid-column: 3; grid-row: 4; align-items: center; }
+  .export-pdf-btn { margin: 0; }
+}
+
+@media (max-width: 1180px) {
+  .analysis-sync-status { min-width: 0; }
+}
+
+@media (max-width: 900px) {
+  .app-container:has(.sidebar.is-collapsed) { grid-template-columns: 62px minmax(0, 1fr); }
+  .sidebar:not(.is-collapsed) .sidebar-brand { display: flex; }
+  .sidebar:not(.is-collapsed) .sidebar-brand-copy,
+  .sidebar:not(.is-collapsed) .sidebar-recent-section,
+  .sidebar:not(.is-collapsed) .sidebar-user-copy { display: block; }
+  .sidebar:not(.is-collapsed) .sidebar-nav-item > span { display: inline; }
+  .sidebar:not(.is-collapsed) .sidebar-brand-row { justify-content: space-between; }
+  .sidebar:not(.is-collapsed) .sidebar-footer,
+  .sidebar:not(.is-collapsed) .sidebar-nav-item { justify-content: flex-start; }
+  .sidebar:not(.is-collapsed) .sidebar-nav-item { gap: 11px; padding: 0 11px; }
+  .analysis-page.neuroflow-analysis { padding-right: 13px; padding-left: 13px; }
+  .analysis-page.neuroflow-analysis .analysis-page-header { align-items: stretch; flex-direction: column; gap: 12px; }
+  .analysis-header-actions { margin-left: 0; }
+  .analysis-sync-status { width: 100%; }
+  .analysis-view-mode-bar { position: static; align-items: stretch; flex-direction: column; gap: 10px; }
+  .analysis-view-mode-copy > small { white-space: normal; }
+  .analysis-view-mode-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .analysis-view-mode-options button { justify-content: center; min-width: 0; }
+  .analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .visualization-panel,
+  .analysis-page.neuroflow-analysis .visuals-column[data-view-mode="split"] > .slice-precision-panel { min-height: 570px; }
+  .result-content { grid-template-columns: minmax(0, 1fr); }
+  .telemetry-primary-card,
+  .telemetry-mini-grid,
+  .midline-shift-card,
+  .analysis-actions { grid-column: auto; grid-row: auto; }
+  .analysis-footer-metrics { grid-template-columns: minmax(0, 1fr); }
+  .analysis-footer-metrics article:last-child { grid-column: auto; }
+}
+
+@media (max-width: 600px) {
+  .top-panel { height: 62px; padding-right: 12px; padding-left: 12px; }
+  .analysis-page.neuroflow-analysis { padding-right: 10px; padding-bottom: 18px; padding-left: 10px; }
+  .analysis-page-header h2 { font-size: 24px; }
+  .analysis-study-meta { font-size: 12px; }
+  .analysis-view-mode-options button { min-height: 50px; flex-direction: column; gap: 3px; font-size: 12px; }
+  .analysis-view-mode-options b { min-height: 18px; background: transparent; }
+  .slice-toolbar { align-items: stretch; flex-direction: column; padding: 8px; }
+  .slice-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .slice-toolbar-actions { flex-wrap: wrap; }
+  .analysis-page.neuroflow-analysis .brain-viewer-workspace .layer-toggle-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

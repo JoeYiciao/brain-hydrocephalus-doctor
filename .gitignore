@@ -1,0 +1,109 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+venv_tf/
+env/
+ENV/
+.venv/
+
+# Jupyter and Python tooling
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+__MACOSX/
+
+# Logs
+*.log
+runtime_logs/
+.runtime/
+/dataexcel/*
+!/dataexcel/README.md
+
+# Temporary files
+*.tmp
+*.temp
+.scratch/
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+build/
+tools/*.exe
+
+# Medical imaging data and generated inference output
+*.nii
+*.nii.gz
+!docs/validation/artifacts/falx-midline-plane-2026-08-27/*.nii.gz
+!TotalSegmentator-master/totalsegmentator/resources/ct_brain_atlas_1mm.nii.gz
+**/test_data/
+**/result_unet/
+saved_uploads/
+
+# Trained model weights and checkpoints (use a release, cloud storage, or Git LFS)
+*.pth
+*.pt
+*.ckpt
+*.keras
+*.h5
+*.hdf5
+*.onnx
+**/checkpoint/
+**/model_weight/
+**/預訓練權重檔/
+
+# Project-owned ICHSeg inference checkpoints are portable-package assets.
+!ICHSeg-main/預訓練權重檔/
+!ICHSeg-main/預訓練權重檔/checkpoint/
+!ICHSeg-main/預訓練權重檔/checkpoint/fold_*/
+!ICHSeg-main/預訓練權重檔/checkpoint/fold_*/checkpoint_final.pth
+ICHSeg-main/預訓練權重檔/**/*.json
+
+# Downloaded datasets, model bundles, and archives
+Dataset/
+dataset/
+data/
+model_results/
+*.zip
+*.rar
+*.7z
+
+# Distribution: never commit runtime patient data or personal configuration
+segmentation_exports/
+research_training/data.csv
+*.dcm
+*.dicom
+*.sqlite
+*.sqlite3
+*.db
+*.xlsx
+*.xls
+.env*
+!.env.example
+.agents/
+.codex/
+
+.nnunet_runtime/
+**/uploads_index.json
+**/analysis_report.json
+
+TotalSegmentator-master/tests/reference_files/

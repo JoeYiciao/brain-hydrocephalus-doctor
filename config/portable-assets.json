@@ -1,0 +1,342 @@
+{
+  "required": [
+    "README.md",
+    "WINDOWS_SETUP.txt",
+    "requirements.txt",
+    "requirements-lock.txt",
+    "requirements-cpu.txt",
+    "requirements-cuda.txt",
+    "BRAINING_Setup.exe",
+    "BRAINING_Setup.exe.config",
+    "setup.ps1",
+    "start_braining.bat",
+    "start_braining.ps1",
+    "stop_braining.bat",
+    "stop_braining.ps1",
+    "config/windows-bootstrap.json",
+    "installer/BRAINING_Setup.cs",
+    "scripts/build-windows-bootstrap.ps1",
+    "scripts/windows_bootstrap_core.psm1",
+    "scripts/windows_prerequisites.psm1",
+    "scripts/windows_bootstrap.ps1",
+    "scripts/run-backend-console.cmd",
+    "scripts/run-frontend-console.cmd",
+    "scripts/verify-project.ps1",
+    "scripts/portable_project.py",
+    "tests/windows_bootstrap_contract.ps1",
+    "Brain Hemorrhage Interface/backend/main.py",
+    "Brain Hemorrhage Interface/backend/ichseg_worker.py",
+    "Brain Hemorrhage Interface/backend/totalseg_worker.py",
+    "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/package.json",
+    "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/package-lock.json",
+    "TotalSegmentator-master/totalsegmentator/python_api.py",
+    "TotalSegmentator-master/totalsegmentator/resources/ct_brain_atlas_1mm.nii.gz",
+    "ICHSeg-main/nnUNet/nnunetv2/inference/predict_from_raw_data.py",
+    "Brain Hemorrhage Interface/backend/hydrocephalus_screening.py",
+    "assets/hydrocephalus_v008_1/model.json",
+    "assets/hydrocephalus_v008_1/invalid_evans.json",
+    "assets/hydrocephalus_v009/model.json",
+    "assets/hydrocephalus_v009/invalid_evans.json"
+  ],
+  "bundled_assets": [
+    {
+      "path": "TotalSegmentator-master/totalsegmentator/resources/ct_brain_atlas_1mm.nii.gz",
+      "bytes": 1184853,
+      "sha256": "e6964149f62ae88b9973cec43ed80974368a24c922ff8b62d946e7c855eae265"
+    },
+    {
+      "path": "assets/hydrocephalus_v008_1/model.json",
+      "bytes": 1204,
+      "sha256": "58c545ebbd7cae1e2940efbaa1193cae7f2694d7bc1366ceedba72e0a6d08d1f"
+    },
+    {
+      "path": "assets/hydrocephalus_v008_1/invalid_evans.json",
+      "bytes": 1453,
+      "sha256": "0033f1ae269916cca7190051f836280d565e6c616049f352d3560ea9591e6d22"
+    },
+    {
+      "path": "assets/hydrocephalus_v009/model.json",
+      "bytes": 1396,
+      "sha256": "d8423ab4917d938ff22eab5d499d86e6b32379e06bc6c7ab51d0b5d33bfdb649"
+    },
+    {
+      "path": "assets/hydrocephalus_v009/invalid_evans.json",
+      "bytes": 1453,
+      "sha256": "0033f1ae269916cca7190051f836280d565e6c616049f352d3560ea9591e6d22"
+    }
+  ],
+  "lfs_assets": [
+    {
+      "path": "ICHSeg-main/預訓練權重檔/checkpoint/fold_0/checkpoint_final.pth",
+      "bytes": 348735399,
+      "sha256": "b0816d69ed658567aa2e864b64855c01ec3ed33eaaa8cda29e2b685d7f31f4d3"
+    },
+    {
+      "path": "ICHSeg-main/預訓練權重檔/checkpoint/fold_1/checkpoint_final.pth",
+      "bytes": 348735399,
+      "sha256": "c5e8d4dabf64f86c0bd04217dbd2afd543d8823273bfd22b946ff6c801fea59d"
+    },
+    {
+      "path": "ICHSeg-main/預訓練權重檔/checkpoint/fold_2/checkpoint_final.pth",
+      "bytes": 348735015,
+      "sha256": "45a59bf6ed6d3d5a86b13c6372f1d2430db521572e656207c1c608a6b381edd0"
+    },
+    {
+      "path": "ICHSeg-main/預訓練權重檔/checkpoint/fold_3/checkpoint_final.pth",
+      "bytes": 348735399,
+      "sha256": "1b5cfba8f19bc0e7f4afd5327dd997a5232dacd91e17f7f0a95e54a690b6ce1a"
+    },
+    {
+      "path": "ICHSeg-main/預訓練權重檔/checkpoint/fold_4/checkpoint_final.pth",
+      "bytes": 348735271,
+      "sha256": "3c7a1cff4183ccf6432c0e7dec43567843a4e5ec0074e86c9533ecbd76a8ac76"
+    }
+  ],
+  "downloaded_assets": [
+    {
+      "name": "TotalSegmentator task weights",
+      "provisioned_by": "setup.ps1",
+      "location": "%USERPROFILE%/.totalsegmentator"
+    }
+  ],
+  "totalsegmentator_tasks": [
+    "total",
+    "ventricle_parts",
+    "brain_structures"
+  ],
+  "scan_for_absolute_paths": [
+    "README.md",
+    "WINDOWS_SETUP.txt",
+    "datasetcard.md",
+    "modelcard.md",
+    "setup.ps1",
+    "start_braining.bat",
+    "start_braining.ps1",
+    "stop_braining.bat",
+    "stop_braining.ps1",
+    "config",
+    "docs",
+    "scripts",
+    "tests",
+    "ICHSeg-main",
+    "TotalSegmentator-master",
+    "Brain Hemorrhage Interface/backend",
+    "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface"
+  ],
+  "scan_exclude": [
+    "docs/validation/artifacts",
+    "ICHSeg-main/test_data",
+    "ICHSeg-main/sample_data",
+    "ICHSeg-main/result_unet",
+    "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/node_modules",
+    "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/dist",
+    "README.md",
+    "WINDOWS_SETUP.txt"
+  ],
+  "cleanable": [
+    {
+      "path": ".scratch",
+      "category": "generated"
+    },
+    {
+      "path": ".pytest_cache",
+      "category": "generated"
+    },
+    {
+      "path": "__pycache__",
+      "category": "generated"
+    },
+    {
+      "path": "build",
+      "category": "generated"
+    },
+    {
+      "path": "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/dist",
+      "category": "generated"
+    },
+    {
+      "path": "runtime_logs",
+      "category": "generated"
+    },
+    {
+      "path": "tools",
+      "category": "generated"
+    },
+    {
+      "path": "backend_start.log",
+      "category": "generated"
+    },
+    {
+      "path": "backend_start_cmd.log",
+      "category": "generated"
+    },
+    {
+      "path": "backend_start_stderr.log",
+      "category": "generated"
+    },
+    {
+      "path": "backend_start_stdout.log",
+      "category": "generated"
+    },
+    {
+      "path": "manual_anatomy_validation_000016209E.err.log",
+      "category": "generated"
+    },
+    {
+      "path": "manual_anatomy_validation_000016209E.out.log",
+      "category": "generated"
+    },
+    {
+      "path": "manual_anatomy_validation_hu_ct.err.log",
+      "category": "generated"
+    },
+    {
+      "path": "manual_anatomy_validation_hu_ct.out.log",
+      "category": "generated"
+    },
+    {
+      "path": "totalseg_label_audit.err.log",
+      "category": "generated"
+    },
+    {
+      "path": "totalseg_label_audit.out.log",
+      "category": "generated"
+    },
+    {
+      "path": "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/codex_frontend_stderr.log",
+      "category": "generated"
+    },
+    {
+      "path": "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/codex_frontend_stdout.log",
+      "category": "generated"
+    },
+    {
+      "path": "Brain Hemorrhage Interface/backend/codex_backend_stderr.log",
+      "category": "generated"
+    },
+    {
+      "path": "Brain Hemorrhage Interface/backend/codex_backend_stdout.log",
+      "category": "generated"
+    },
+    {
+      "path": "TotalSegmentator-master/TotalSegmentator.egg-info",
+      "category": "generated"
+    },
+    {
+      "path": "ICHSeg-main/預訓練權重檔/checkpoint/dataset.json",
+      "category": "generated"
+    },
+    {
+      "path": "ICHSeg-main/預訓練權重檔/checkpoint/plans.json",
+      "category": "generated"
+    },
+    {
+      "path": "ICHSeg-main/預訓練權重檔/nnUNetPlans.json",
+      "category": "generated"
+    },
+    {
+      "path": ".venv",
+      "category": "dependency"
+    },
+    {
+      "path": "venv",
+      "category": "dependency"
+    },
+    {
+      "path": "venv_tf",
+      "category": "dependency"
+    },
+    {
+      "path": "Brain Hemorrhage Interface/Brain_Hemorrhage_Interface/node_modules",
+      "category": "dependency"
+    },
+    {
+      "path": "ICHSeg-main/test_data",
+      "category": "local-data"
+    },
+    {
+      "path": "ICHSeg-main/sample_data",
+      "category": "local-data"
+    },
+    {
+      "path": "ICHSeg-main/result_unet",
+      "category": "local-data"
+    },
+    {
+      "path": "Brain Hemorrhage Interface/backend/result_unet",
+      "category": "local-data"
+    },
+    {
+      "path": "saved_uploads",
+      "category": "local-data"
+    },
+    {
+      "path": "ADDmod",
+      "category": "legacy"
+    },
+    {
+      "path": "INSTANCE2022-INtracranial-hemorrhage-SegmenTAtioN-ChallengE-main",
+      "category": "legacy"
+    },
+    {
+      "path": "CBF-Frontend-Concept",
+      "category": "legacy"
+    },
+    {
+      "path": "prototypes/neuroflow-redesign",
+      "category": "legacy"
+    },
+    {
+      "path": "Testing Area",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/tests",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/resources",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/.github",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/Dockerfile",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/.dockerignore",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/.pre-commit-config.yaml",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/CONTRIBUTING.md",
+      "category": "legacy"
+    },
+    {
+      "path": "TotalSegmentator-master/CHANGELOG.md",
+      "category": "legacy"
+    },
+    {
+      "path": "ICHSeg-main/nnUNet/documentation",
+      "category": "legacy"
+    },
+    {
+      "path": "ICHSeg-main/assets",
+      "category": "legacy"
+    },
+    {
+      "path": "ICHSeg-main/nnUNet/nnunetv2/tests",
+      "category": "legacy"
+    },
+    {
+      "path": "ICHSeg-main/nnUNet/nnunetv2.egg-info",
+      "category": "legacy"
+    }
+  ]
+}

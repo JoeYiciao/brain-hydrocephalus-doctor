@@ -1,0 +1,19 @@
+.hydro-screen { margin: 16px 0; padding: 20px; min-width: 0; border: 1px solid var(--workspace-line); border-left: 4px solid var(--workspace-muted); border-radius: 12px; background: var(--workspace-surface); color: var(--workspace-ink); overflow-wrap: anywhere; }
+.hydro-screen--suspected { border-left-color: var(--workspace-risk); }
+.hydro-screen--insufficient { border-left-color: var(--workspace-warning); }
+.hydro-screen__heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.hydro-screen__heading h3 { margin: 6px 0 0; font-size: 20px; line-height: 1.5; }
+.hydro-screen--suspected h3 { color: var(--workspace-risk); }
+.hydro-screen__heading small, .hydro-screen__metrics small { color: var(--workspace-ink-soft); font-size: 12px; }
+.hydro-screen__badge { border: 1px solid var(--workspace-line); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+.hydro-screen p, .hydro-screen li { font-size: 14px; line-height: 1.7; }
+.hydro-screen ul { margin: 8px 0; padding-left: 22px; }
+.hydro-screen__metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 16px; margin: 16px 0; padding: 12px; background: var(--workspace-surface-soft); border-radius: 8px; }
+.hydro-screen__metrics small, .hydro-screen__metrics b { display: block; }
+.hydro-screen__metrics b { margin-top: 5px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.hydro-screen__review { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+.hydro-screen__review select { max-width: 100%; min-width: 0; border: 1px solid var(--workspace-line-strong); border-radius: 6px; padding: 8px; color: var(--workspace-ink); background: var(--workspace-surface); }
+.hydro-screen__note { color: var(--workspace-ink-soft); }
+.hydro-screen details { border-top: 1px solid var(--workspace-line); padding-top: 12px; font-size: 13px; }
+.hydro-screen summary { cursor: pointer; }
+@media (max-width: 480px) { .hydro-screen { padding: 16px; } .hydro-screen__heading h3 { font-size: 18px; } .hydro-screen__review select { width: 100%; } }

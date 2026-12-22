@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "minimum_windows_build": 17763,
+  "required_free_bytes": 12884901888,
+  "app_installer_url": "https://apps.microsoft.com/detail/9nblggh4nns1",
+  "bootstrap_exe_sha256": "6e4dd2ccfe222fcef3e268693a6628ce0fbade2e1b997ebb6eb6e955fddfa889",
+  "packages": [
+    {
+      "key": "git",
+      "display_name": "Git for Windows",
+      "publisher": "The Git Development Community",
+      "winget_id": "Git.Git",
+      "satisfies": ["git"]
+    },
+    {
+      "key": "git-lfs",
+      "display_name": "Git LFS",
+      "publisher": "GitHub, Inc.",
+      "winget_id": "GitHub.GitLFS",
+      "satisfies": ["git-lfs"]
+    },
+    {
+      "key": "python",
+      "display_name": "Python 3.13 x64",
+      "publisher": "Python Software Foundation",
+      "winget_id": "Python.Python.3.13",
+      "satisfies": ["python"]
+    },
+    {
+      "key": "node",
+      "display_name": "Node.js LTS x64",
+      "publisher": "OpenJS Foundation",
+      "winget_id": "OpenJS.NodeJS.LTS",
+      "satisfies": ["node", "npm"]
+    }
+  ]
+}

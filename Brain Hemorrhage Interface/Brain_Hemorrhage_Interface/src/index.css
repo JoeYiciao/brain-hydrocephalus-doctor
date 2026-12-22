@@ -1,0 +1,23 @@
+/* Core Styles */
+@import "./styles/variables.css";
+@import "./styles/base.css";
+@import "./styles/animations.css";
+@import "./styles/layout.css";
+
+/* Page Styles */
+@import "./styles/pages/upload.css";
+@import "./styles/pages/model.css";
+@import "./styles/pages/analysis.css";
+
+/* Component Styles */
+@import "./styles/components/slice-viewer.css";
+@import "./styles/components/three-d.css";
+@import "./styles/components/modals.css";
+
+/* The clinical workbench layer is deliberately last so it can restyle every
+   existing feature without changing its component behaviour. */
+@import "./styles/clinical-theme.css";
+@import "./styles/neuroflow-theme.css";
+@import "./styles/neuroflow-dark-theme.css";
+@import "./styles/neuroflow-redesign.css";
+@import "./styles/clinical-workspace.css";
