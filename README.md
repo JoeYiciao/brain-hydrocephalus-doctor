@@ -66,14 +66,16 @@ C:\BRAINING\
 1. 開啟 [官方授權申請頁](https://backend.totalsegmentator.com/license-academic/)。安裝程式需要授權時，也會自動開啟。
 2. 填寫 **Name（姓名）**、**Email（可收信的信箱）**、**Institution（所屬機構）**。
 3. 在 **Tasks** 選 **`brain_structures`**。
-4. 閱讀 **Open License Agreement** 與各項條件，確認用途符合且同意後，才勾選並按 **Submit**。免費授權有非商業學術及內部使用等條件；請以官方最新條款為準，醫師身分不代表所有診療或商業用途均適用。
+4. 閱讀 **Open License Agreement** 與各項條件，確認用途符合且同意後，**全部 5 個必要核取方塊都要勾選**，再按 **Submit**。包含：同意授權協議、**ACADEMIC, NON-COMMERCIAL USE**、**INTERNAL USE**、**REGULATED USES**、**NO WARRANTY**。頁面可能需要向下捲動，勿只勾選最上方一項；若有條件不符合或不同意，請勿勾選送出。免費授權有非商業學術及內部使用等條件；請以官方最新條款為準，醫師身分不代表所有診療或商業用途均適用。
 5. 依申請結果頁或 **TotalSegmentator License** 官方郵件取得金鑰。若顯示 Email 已註冊，先找先前郵件或向官方查詢，不需反覆換信箱。
 
 ![官方空白申請表；Tasks 請選 brain_structures，圖中未填個人資料](docs/guide/assets/02_license_form.png)
 
+![需要閱讀並同意的全部五項條件；符合且同意後全部勾選，再按 Submit](docs/guide/assets/02b_license_agreements.png)
+
 ### B. 在安裝視窗貼上金鑰
 
-1. 複製 **`aca_` 開頭的完整金鑰本身**。此版接受總長 18 字元；不要一起複製 `totalseg_set_license -l`、引號或其他文字。
+1. 申請成功的綠色區塊會顯示 **Your license number is:**，以及 **Activate it by running:** 指令。**不要直接按指令區塊的複製按鈕，也不要複製整行指令。** 請用滑鼠手動反白選取 **`aca_` 開頭的完整金鑰本身**，再按 **Ctrl+C**。可從 **Your license number is:** 後方選取；若從指令列選取，也只能選最後面的 `aca_…`。此版接受總長 18 字元；不要一起選入 `totalseg_set_license -l`、空白、引號或其他文字。
 2. 回到 PowerShell 安裝視窗，找到：
 
    ```text
