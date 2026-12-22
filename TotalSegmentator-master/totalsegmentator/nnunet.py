@@ -23,6 +23,7 @@ from nibabel.nifti1 import Nifti1Image
 import torch
 
 from totalsegmentator.libs import nostdout
+from totalsegmentator.windows_prediction import predict_files_compatible
 
 # --- monkey-patch snippet (custom trainers) --- #
 from nnunetv2.utilities.find_class_by_name import recursive_find_python_class
@@ -314,7 +315,7 @@ def nnUNetv2_predict(dir_in, dir_out, task_id, model="3d_fullres", folds=None,
     if (use_cropped_logits_resampling and not save_probabilities
             and supports_keyword_argument(predictor.predict_from_files, "use_cropped_logits_resampling")):
         predict_kwargs["use_cropped_logits_resampling"] = True
-    predictor.predict_from_files(dir_in, dir_out,
+    predict_files_compatible(predictor, dir_in, dir_out,
                                  save_probabilities=save_probabilities, overwrite=not continue_prediction,
                                  num_processes_preprocessing=npp, num_processes_segmentation_export=nps,
                                  folder_with_segs_from_prev_stage=prev_stage_predictions,

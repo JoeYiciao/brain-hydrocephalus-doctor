@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stage, PerspectiveCamera, Text } from "@react-three/drei";
 import ModelContent from "./ModelContent";
+import useDisplayGeometry from "../../hooks/useDisplayGeometry";
 import ZoomLogger from "./ZoomLogger";
 import MaskLayerGroups from "../common/MaskLayerGroups";
 import useMaskGroupExpansion from "../../hooks/useMaskGroupExpansion";
@@ -21,8 +22,8 @@ const OrientationMarkers = ({ t }) => {
     const labels = [
         { text: t("clinical.analysis.orientationSuperior"), position: [0, 66, 0], color: "#77ddff" },
         { text: t("clinical.analysis.orientationInferior"), position: [0, -66, 0], color: "#77ddff" },
-        { text: t("clinical.analysis.orientationLeft"), position: [-76, 0, 0], color: "#b6e8f8" },
-        { text: t("clinical.analysis.orientationRight"), position: [76, 0, 0], color: "#b6e8f8" },
+        { text: t("clinical.analysis.orientationLeft"), position: [76, 0, 0], color: "#b6e8f8" },
+        { text: t("clinical.analysis.orientationRight"), position: [-76, 0, 0], color: "#b6e8f8" },
         { text: t("clinical.analysis.orientationAnterior"), position: [0, -46, 76], color: "#ff7c7c" },
         { text: t("clinical.analysis.orientationPosterior"), position: [0, 18, -76], color: "#ff7c7c" },
     ];
@@ -64,6 +65,7 @@ const BrainViewer = ({
     t,
     language,
 }) => {
+    const {geometry, error: geometryError} = useDisplayGeometry(sourceId);
     const zoomTextRef = useRef(null);
     const [hiddenAnatomyKeys, setHiddenAnatomyKeys] = useState(() => new Set());
     const [expandedMaskGroupKeys, toggleMaskGroupExpanded] = useMaskGroupExpansion();
@@ -144,11 +146,13 @@ const BrainViewer = ({
         ));
     };
 
+    if (!geometry) return <div role="status">{geometryError || "正在讀取影像方向…"}</div>;
+
     return (
         <div className="brain-viewer-workspace">
             <div className="brain-canvas-container">
                 <div className="hud-overlay">
-                    <div className="hud-top-left">{t("analysis.view")}: {t("clinical.analysis.viewPosterior")}</div>
+                    <div className="hud-top-left">{t("analysis.view")}: {language?.startsWith("en") ? "Patient coordinates" : "病人座標（可旋轉）"}</div>
                     <div className="hud-top-right">
                         {t("analysis.mode")}: {modeText}
                     </div>
@@ -205,6 +209,7 @@ const BrainViewer = ({
                             anatomyData={visibleAnatomyItems}
                             dimensions={dimensions}
                             spacing={spacing}
+                            geometry={geometry}
                             lesionStats={lesionStats}
                         />
                         <OrientationMarkers t={t} />

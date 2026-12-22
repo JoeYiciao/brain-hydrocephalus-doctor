@@ -1,149 +1,162 @@
-# 腦內出血與水腦症自動化評估 — V009
+# BRAINING｜V009 醫師操作指南
 
-醫師使用版：保留分析、預測與匯出，未附本專題的重新訓練入口或研究實驗腳本。
+**第一次使用：下載 → 完整解壓縮到 `C:\BRAINING` → 安裝 → 設定自己的授權 → 上傳 CT 分析。**
 
-## 功能與版本
-ICHSeg 出血分割、TotalSegmentator 解剖分割、血轉水與腦室重新分割、
-體積／Evans index／透明隔偏移量測、2D／3D 檢視、V009 水腦症研究提示。
-分類器使用 N04 四項特徵、邏輯迴歸 C=10、門檻 0.3820467623145289；不加 Evans OR。
-必要數值不足時回報資訊不足，不用零補值。
+📄 [有截圖的 PDF 操作指南](docs/guide/BRAINING_V009_Doctor_Guide.pdf)  
+說明更新：2026-12-23｜系統版本：V009
 
-## 安裝與啟動
-1. 下載完整醫師版後，**先全部解壓縮到 `C:\BRAINING`**，再執行安裝。
-   `C:\BRAINING` 裡面應直接有 `BRAINING_Setup.exe` 和 `setup.ps1`，
-   不要變成 `C:\BRAINING\doctor_edition\setup.ps1`。
-2. 保持內部檔名與目錄結構不變，不要在壓縮檔視窗內啟動程式。
-   若 C 槽空間或權限不適合，可選擇 `D:\BRAINING`；避免多層長名稱路徑。
-3. 閱讀 [WINDOWS_SETUP.txt](WINDOWS_SETUP.txt)，首次執行 `BRAINING_Setup.exe`，
-   依提示安裝套件並自行設定 TotalSegmentator `brain_structures` 授權。
-4. 完成後使用 `start_braining.bat` 啟動、`stop_braining.bat` 停止。
+本系統整合頭部 CT 分割、腦室量測、影像檢視與水腦症研究提示。日常操作不需要 GitHub 帳號、不需要研究 Excel，也不需要重新訓練模型。結果供醫師對照 CT 參考，不能據此保證排除水腦症。
 
-本副本未附 Python 環境、node_modules、病例、個人金鑰或 TotalSegmentator 下載快取。
-首次建置需連網。請使用目前帳號可寫入的位置，不需將日常分析一律以系統管理員執行。
-首次安裝後若搬動資料夾，需重新建置虛擬環境。
-ICHSeg 五份推論權重應各約 333 MiB；若檔案只有幾百位元組，請重新取得包含模型本體的完整版本。
+## 1. 使用前準備
 
-## TotalSegmentator 授權：申請、複製金鑰與設定
-
-本系統的 `brain_structures` 任務需要 **TotalSegmentator 授權金鑰（License key）**，
-用於透明隔、靜脈竇等腦部結構。這不是 GitHub 密碼，也不是 OpenAI API key。
-官方提供非商業用途的免費授權；請依實際用途確認申請頁的條款，不要因使用者是醫師就自行認定適用。
-參考：[官方專案授權說明](https://github.com/wasserth/TotalSegmentator)。
-
-### 1. 申請授權
-
-1. 用瀏覽器開啟 [TotalSegmentator 官方授權申請頁](https://backend.totalsegmentator.com/license-academic/)。
-2. 依頁面要求填寫申請資料，閱讀使用條款；符合條件後送出申請。
-   頁面欄位及領取方式可能調整，請以官方當下指示為準。
-3. 依官方頁面或通知取得 **License key**。若尚未取得金鑰，先保留申請結果，取得後再進行下列設定。
-
-### 2. 複製完整金鑰
-
-1. 選取整串金鑰，包含開頭的 `aca_`，按 **Ctrl+C**。
-2. 此專案附帶版本接受 **以 `aca_` 開頭、總長 18 個字元**的金鑰。
-   不要複製金鑰以外的文字、引號或換行。
-3. 若取得的內容不是這種格式，請先確認複製的是 TotalSegmentator License key；
-   不要自行加上 `aca_`、刪掉字元或改造金鑰。無法確認時請向官方詢問。
-
-### 3. 使用安裝程式設定（建議）
-
-1. 確認已完整解壓縮到 `C:\BRAINING`，再雙擊 `BRAINING_Setup.exe`。
-2. 等待安裝程式建立環境、安裝套件。偵測到尚未設定授權時，會開啟申請網頁，
-   並在安裝視窗顯示類似以下提示：
-
-   ```text
-   Paste your aca_ TotalSegmentator license (input is hidden)
-   ```
-
-3. 點一下該安裝／PowerShell 視窗，按 **Ctrl+V** 貼上剛複製的金鑰，再按 **Enter**。
-   這裡是隱藏輸入，畫面可能只顯示星號或不顯示原文字，屬正常情況；不要因此重複貼上。
-4. 安裝程式會保存並驗證授權，成功後繼續建置和下載必要模型。過程中請保持網路連線。
-5. 等待建置成功並開啟系統網頁；日後使用 `start_braining.bat` 啟動即可。
-   若同一設定位置已有可用授權，安裝程式可能直接繼續，不再要求輸入。
-
-**若剛才已關閉視窗，或尚未拿到金鑰而中止：**取得金鑰後重新執行 `BRAINING_Setup.exe`，
-再次出現提示時貼上即可。請勿把金鑰寫進 README、程式碼或上傳到 GitHub。
-
-### 4. 手動安裝停在授權檢查時
-
-若你執行的是 `setup.ps1`，它遇到缺少授權時會停止，沒有上述自動貼上流程。
-最簡單的方式是改執行同資料夾的 `BRAINING_Setup.exe`，讓它引導你輸入金鑰。
-如果需要由資訊人員手動設定，請在套件已安裝、`.venv` 已建立後，於 PowerShell 執行以下整段：
-
-```powershell
-Set-Location -LiteralPath "C:\BRAINING"
-$localTotalSeg = Join-Path (Get-Location) '.runtime\totalsegmentator'
-if (-not $env:TOTALSEG_HOME_DIR -and (Test-Path -LiteralPath $localTotalSeg)) {
-    $env:TOTALSEG_HOME_DIR = $localTotalSeg
-}
-if (-not $env:TOTALSEG_WEIGHTS_PATH -and $env:TOTALSEG_HOME_DIR -eq $localTotalSeg) {
-    $env:TOTALSEG_WEIGHTS_PATH = Join-Path $localTotalSeg 'weights'
-}
-$licenseSecure = Read-Host '貼上 TotalSegmentator 授權金鑰後按 Enter' -AsSecureString
-try {
-    $licenseText = [System.Net.NetworkCredential]::new('', $licenseSecure).Password.Trim()
-    if (-not $licenseText.StartsWith('aca_') -or $licenseText.Length -ne 18) {
-        throw '金鑰格式不符：請確認包含 aca_ 且總長為 18 字元。'
-    }
-    $licenseText | & '.\.venv\Scripts\python.exe' -c 'import sys; from totalsegmentator.config import setup_totalseg, set_license_number; setup_totalseg(); set_license_number(sys.stdin.readline().lstrip(chr(65279)).strip())'
-    if ($LASTEXITCODE -ne 0) { throw '授權設定失敗，請確認金鑰及網路連線後重試。' }
-    Write-Host '授權已保存。請重新執行安裝。'
-}
-finally {
-    Remove-Variable licenseText, licenseSecure -ErrorAction SilentlyContinue
-}
-```
-
-若放在 `D:\BRAINING`，請先將第一行改成該位置。金鑰透過隱藏輸入取得，不要將實際金鑰直接寫在指令內。
-看到「授權已保存」後，在同一 PowerShell 視窗重新執行：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
-```
-
-### 5. 常見問題與完成確認
-
-| 情況 | 處理方式 |
+| 項目 | 需要準備什麼 |
 |---|---|
-| `license number must start with 'aca_'` | 確認複製的是正確授權金鑰，包含 `aca_`；不要使用其他服務的金鑰。 |
-| `license number must have exactly 18 characters` | 重新複製完整金鑰，移除不小心選到的引號或空白。 |
-| 格式正確但官方驗證失敗 | 檢查網路，確認授權內容與適用用途；持續失敗請聯絡官方。 |
-| 找不到 `.venv\Scripts\python.exe` | 尚未完成套件環境建立，請先執行 `BRAINING_Setup.exe`。 |
-| 換帳號或電腦後又要求授權 | 請依授權條款重新設定；授權不會隨程式副本自動帶過去。 |
+| 電腦 | Windows 10／11，64 位元 |
+| 空間 | 安裝前至少約 12 GB 可用磁碟空間；病例、模型與輸出會繼續增加 |
+| 網路 | 首次安裝、授權驗證及模型下載需連網 |
+| 顯示卡 | 可用相容 NVIDIA GPU；沒有 CUDA 時使用 CPU，速度較慢 |
+| 影像 | 一份 CT 體積檔案，格式 `.nii` 或 `.nii.gz`；不直接上傳 JPG／PNG 或整個 DICOM 資料夾 |
+| 授權 | 使用者自己的 TotalSegmentator License key，任務選 `brain_structures` |
 
-完成標準是：重新安裝時不再因缺授權而停止，且必要模型下載與建置成功。
-這裡的驗證是**授權／模型取得檢查**，不是對分割或分類準確度的臨床驗證。
-金鑰通常只需在同一電腦、帳號及設定位置設定一次；日常每次分析不需重新貼上。
+## 2. 下載完整醫師版
 
-## 資料與提示
-上傳後的 CT、分析遮罩與量測會在本機產生，不應提交到 GitHub。
-V009 的 88.2% 是 51 例留一法內部評估，不是對新病例準確率的保證。
-此為研究輔助系統，提示需由醫師對照原始影像確認。
-第三方程式及權重的原授權保留於各子資料夾；本副本不新增對它們的再授權。
-尚未上傳 GitHub，未附舊 .git 提交歷史。
+1. 開啟 [醫師版下載頁](https://github.com/JoeYiciao/brain-hydrocephalus-doctor)。
+2. 點綠色 **Code → Download ZIP**，不需要登入 GitHub。
+3. 等待下載完成。完整 ZIP 目前約 1.5 GB；畫面若仍持續增加 MB，請繼續等待。
 
-## 無 Excel 自動匯出
-每次完成分析後，原始 CT 與可取得的遮罩存於：
+![下載位置：Code → Download ZIP](docs/guide/assets/01_github_download.png)
+
+五份推論權重位於 `ICHSeg-main/預訓練權重檔/checkpoint/fold_0` 至 `fold_4`，檔名皆為 `checkpoint_final.pth`，每份約 333 MiB。若只有幾百 bytes，可能下載到 Git LFS 指標，請取得完整發布包，不要略過模型檢查。
+
+## 3. 完整解壓縮到 C:\BRAINING
+
+1. 對 ZIP 按右鍵 → **全部解壓縮**，不要直接在 ZIP 視窗執行。
+2. 把解壓後的專案根資料夾（可能叫 `brain-hydrocephalus-doctor-main`）改名 **BRAINING**，移到 C 槽根目錄。
+3. 確認直接看得到下列檔案，不要多套一層資料夾：
 
 ```text
-segmentation_exports/
-  UploadedCases/
-    case_<原始CT完整SHA256>/
-      original_ct.nii.gz
-      export_manifest.json
-      original/
-      reconstructed/
-      hemorrhage/
-      intracranial/
-      measurements/
+C:\BRAINING\
+├─ BRAINING_Setup.exe
+├─ setup.ps1
+├─ start_braining.bat
+├─ stop_braining.bat
+├─ Brain Hemorrhage Interface\
+├─ ICHSeg-main\
+└─ TotalSegmentator-master\
 ```
 
-原檔名與分析順序記在 export_manifest.json；總表在 segmentation_exports 根目錄。
-不讀取任何研究 Excel，不猜測資料集或醫師標籤。相同 CT 檔案重跑更新同一資料夾；
-同檔名但不同內容分開保存。重新壓縮／轉存後的檔案可能具有不同雜湊，視為新檔案。
-網頁刪除案例不會刪除獨立匯出；完整原始 CT 也會保存在此，請自行管理儲存空間與存取權限。
-缺少的遮罩列於該例 manifest，不會捏造遮罩。
+應是 `C:\BRAINING\setup.ps1`，不要變成 `C:\BRAINING\brain-hydrocephalus-doctor-main\setup.ps1`。
 
-第三方 nnU-Net 可能在推論時匯入 trainer 類別，因此保留其內部 training 模組，
-它們是推論相依程式，不是本專題提供的重新訓練功能。
+若 C 槽空間或寫入權限不適合，可用 `D:\BRAINING`。避免桌面、OneDrive 或多層長名稱路徑。內部檔名保持不變。已有舊版或病例時先備份，不要直接覆蓋；安裝後搬動資料夾需重新建置環境。
 
+## 4. 第一次安裝
+
+1. 雙擊 `C:\BRAINING\BRAINING_Setup.exe`。
+2. 依提示安裝必要工具；出現 Windows 安裝確認時，核對是本次啟動的安裝程序再決定。
+3. 等待模型檢查、套件安裝及必要模型下載。過程保持連網，不要重複啟動安裝。
+4. 若停在授權提示，依下節操作。已有可用授權時，可能直接繼續。
+5. 看到 **`BRAINING setup completed successfully.`** 且可開啟系統網頁，才算安裝完成。
+
+預設網址：[http://127.0.0.1:5174](http://127.0.0.1:5174)。安裝成功後若未開啟，可執行 `start_braining.bat`。保留 Backend 與 Frontend 終端機；關閉會停止對應服務。時間依網路及硬體而異，不保證固定分鐘數。
+
+## 5. 申請授權與貼上金鑰
+
+### A. 申請自己的金鑰
+
+1. 開啟 [官方授權申請頁](https://backend.totalsegmentator.com/license-academic/)。安裝程式需要授權時，也會自動開啟。
+2. 填寫 **Name（姓名）**、**Email（可收信的信箱）**、**Institution（所屬機構）**。
+3. 在 **Tasks** 選 **`brain_structures`**。
+4. 閱讀 **Open License Agreement** 與各項條件，確認用途符合且同意後，才勾選並按 **Submit**。免費授權有非商業學術及內部使用等條件；請以官方最新條款為準，醫師身分不代表所有診療或商業用途均適用。
+5. 依申請結果頁或 **TotalSegmentator License** 官方郵件取得金鑰。若顯示 Email 已註冊，先找先前郵件或向官方查詢，不需反覆換信箱。
+
+![官方空白申請表；Tasks 請選 brain_structures，圖中未填個人資料](docs/guide/assets/02_license_form.png)
+
+### B. 在安裝視窗貼上金鑰
+
+1. 複製 **`aca_` 開頭的完整金鑰本身**。此版接受總長 18 字元；不要一起複製 `totalseg_set_license -l`、引號或其他文字。
+2. 回到 PowerShell 安裝視窗，找到：
+
+   ```text
+   Paste your aca_ TotalSegmentator license (input is hidden):
+   ```
+
+3. 點一下視窗，按 **Ctrl+V**，再按 **Enter**。只顯示星號或不顯示原文字是正常的，不要重複貼上。
+4. 等待官方驗證、下載與建置。若視窗已關閉，重新開啟 `BRAINING_Setup.exe` 即可。
+
+金鑰通常只需在同一帳號及設定位置設定一次。不要公開金鑰、貼到聊天室或放進錯誤截圖。本專案不附開發者的個人金鑰。換電腦或帳號時，須依授權條款重新設定。
+
+本版已修正 PowerShell 5.1 傳送金鑰時的 BOM 問題。最新版若仍驗證失敗，保留不含金鑰的錯誤文字，聯絡維護者或官方，不要自行略過授權驗證。此處的驗證是授權檢查，不是臨床準確度驗證。
+
+## 6. 日常使用：上傳、分析、查看結果
+
+1. 執行 `C:\BRAINING\start_braining.bat`，開啟 [本機網頁](http://127.0.0.1:5174)。
+2. 在 **上傳檔案** 頁點擊腦部圖示或 **選擇檔案**，選取 CT 的 `.nii`／`.nii.gz`。選完先確認檔名，尚未代表分析完成。
+3. 點 **模型** 或 **開啟病例庫**，勾選要分析案例右側的核取方塊。
+4. 按 **依序分析已選取的 1 個案例**。選多例時，完整分析一次執行一例，其餘排隊。
+5. 等待完成，期間不要關閉 Backend／Frontend 或重複啟動分析。
+6. 點 **分析** 或上方最近分析案例，確認目前 CT 的檔名正確。
+
+![上傳介面；檔名為示意資料](docs/guide/assets/03_upload.png)
+
+![病例庫介面；勾選右側方塊，再按下方依序分析。此為示意案例](docs/guide/assets/04_case_library.png)
+
+### 結果要看什麼？
+
+- 用 **3D + 2D 同步雙視圖**、**放大 3D**、**放大 2D** 對照原始 CT。
+- 在圖層清單切換出血、原始解剖、中線量測與血轉水後重建結果。
+- 查看體積、Evans index、偏移量及品質警告；缺值不等於零，遮罩不完整時須回看影像。
+- V009 有三種提示：**疑似水腦症，需醫師確認**／**本次未觸發疑似提示，仍需醫師確認**／**評估資訊不足**。
+- 未觸發提示不代表排除水腦症，模型分數不是個人患病機率；必要數值不足時不會用零補值。
+
+## 7. 報告、原始 CT、遮罩及量測存在哪裡？
+
+以下為安裝在 `C:\BRAINING` 且未自訂環境變數時的預設位置；使用 D 槽時改為 `D:\BRAINING`。
+
+| 輸出 | 取得方式／位置 |
+|---|---|
+| 閱讀報告 PDF | 分析完成、選到該例後，按右上 **下載報告（PDF）**；位置依瀏覽器下載設定 |
+| 原始 CT＋遮罩 | `C:\BRAINING\segmentation_exports\UploadedCases\case_<CT雜湊>\` |
+| 遮罩總表 | `C:\BRAINING\segmentation_exports\export_manifest.json` 與同層 `匯出核對與缺檔清單.md` |
+| 量測 CSV | `C:\BRAINING\dataexcel\data.csv`；完成分析新增紀錄，重跑也會增加紀錄 |
+
+分析完成後會嘗試自動匯出，不需按「匯出全部」或提供研究 Excel。請核對該例 `export_manifest.json` 的時間；`ct_filename` 為原檔名，`latest_analysis_order` 是分析順序。
+
+```text
+segmentation_exports\UploadedCases\case_<原始CT完整SHA256>\
+├─ original_ct.nii.gz       原始CT
+├─ export_manifest.json    原檔名、時間、已匯出與缺少項目
+├─ original\              原始解剖遮罩
+├─ reconstructed\         血轉水後腦室重建遮罩
+├─ hemorrhage\            出血及腦室內外血塊遮罩
+├─ intracranial\           顱內相關遮罩
+└─ measurements\          中線、偏移與Evans量測標記
+```
+
+每例最多 26 份遮罩／標記，另附原始 CT。未成功取得的項目列在 manifest 的 `missing`，不會捏造檔案。相同 CT 檔案重跑更新同一資料夾；不同內容即使同名也分開保存。重新壓縮或轉存可能改變雜湊，會視為新檔案。
+
+**網頁刪除病例，不會刪除獨立匯出或已記錄的 CSV。**這些資料仍含 CT 與病例資訊，請依單位規範備份、控管與刪除，不要上傳公開 GitHub。分析前先關閉正在開啟 `data.csv` 的 Excel。
+
+## 8. 停止及問題排除
+
+結束後執行 `C:\BRAINING\stop_braining.bat`；下次只需 `start_braining.bat`，不必每次安裝。
+
+| 情況 | 下一步 |
+|---|---|
+| 網頁打不開 | 檢查兩個服務視窗；先 stop 再 start，查看錯誤文字 |
+| 金鑰格式錯誤 | 只複製 `aca_` 開頭的完整金鑰，不要貼整行指令 |
+| 新金鑰仍被拒絕 | 使用最新版並確認不是舊剪貼簿內容；保留無金鑰錯誤訊息，聯絡維護者或官方 |
+| `unexpected_asset_size`／雜湊不符 | 取得含換行修正的完整最新版，不要關掉檢查或手動改參數 |
+| 權重只有幾百 bytes | 取得包含模型本體的完整發布包 |
+| 評估資訊不足／量測缺值 | 看品質警告與遮罩，不要當作陰性，請維護者檢查 |
+| CSV 待同步 | 關閉 Excel 等待重試，檢查磁碟空間及寫入權限 |
+| 找不到遮罩匯出 | 確認分析完成，查看後端訊息與 manifest 時間；分類完成不代表每個部位都能匯出 |
+
+回報請附操作步驟、版本、錯誤文字及已遮蔽個資的截圖。不要在公開 Issue 放金鑰或病人影像。授權問題可依 [官方申請頁](https://backend.totalsegmentator.com/license-academic/) 底部聯絡方式詢問。
+
+## 系統版本與進階文件
+
+V009 使用 N04 四項特徵與邏輯迴歸（C=10），門檻 0.3820467623145289，未使用 Evans OR。51 例內部留一法準確率 88.2%、敏感度 68.8%、特異度 97.1%，不是新病例的表現保證。
+
+本版不提供專題重新訓練入口。nnU-Net 內部 trainer 模組為推論相依程式。第三方程式及權重維持各自授權；進階安裝參考 [WINDOWS_SETUP.txt](WINDOWS_SETUP.txt)。
+
+截圖來源為公開下載頁、官方空白授權頁及使用示意案例的介面，不含病人 CT、個人 Email 或實際金鑰。官方網站外觀可能更新。

@@ -696,7 +696,12 @@ def _run_totalseg_worker(input_path, output_dir, project_root, tasks):
         raise RuntimeError(message or "TotalSegmentator \u57f7\u884c\u5931\u6557\u3002")
     if not manifest_path.exists():
         raise RuntimeError("TotalSegmentator \u5df2\u7d50\u675f\uff0c\u4f46\u6c92\u6709\u7522\u751f\u8f38\u51fa\u7d00\u9304\u3002")
-    return json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("errors"):
+        details = "\n".join(value for value in (result.stdout, result.stderr) if value)
+        if details:
+            print("TotalSegmentator task diagnostics:\n" + re.sub(r'aca_[A-Za-z0-9_-]+', '[REDACTED]', details))
+    return manifest
 
 
 def _keep_largest_components(mask, max_components=4, min_voxels=8):

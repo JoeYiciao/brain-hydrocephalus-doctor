@@ -2,3 +2,5 @@
 # These JSON assets have exact byte-size/SHA-256 entries in portable-assets.json.
 # Preserve their original bytes when committing, checking out, and archiving.
 assets/hydrocephalus_*/*.json -text
+# Keep PDF guides byte-for-byte intact across Windows checkouts.
+*.pdf binary

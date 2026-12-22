@@ -1,6 +1,7 @@
 # Brain Hemorrhage Segmentation Backend API - ICHSeg nnU-Net Model
 # Enhanced with comprehensive analysis and visualization
 import torch
+from display_geometry import display_geometry
 import asyncio
 import numpy as np
 from fastapi import FastAPI, UploadFile, File, Response, Body, Form
@@ -414,6 +415,15 @@ def _load_volume_for_source(source_id):
     }
     cached_value = _remember_cache_item(SOURCE_VOLUME_CACHE, source_id, cached_value)
     return cached_value["image"], cached_value["array"], cached_value["spacing"]
+
+@app.get("/display-geometry/{source_id}")
+def get_display_geometry(source_id: str):
+    try:
+        image, _, _ = _load_volume_for_source(source_id)
+        return {"geometry": display_geometry(image)}
+    except (FileNotFoundError, ValueError) as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
 
 def _load_prediction_for_source(source_id):
     latest_report = _get_latest_result_report_for_source(source_id)

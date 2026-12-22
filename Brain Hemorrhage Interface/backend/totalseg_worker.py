@@ -1,5 +1,6 @@
 import importlib
 import json
+import re
 from pathlib import Path
 import sys
 import traceback
@@ -47,7 +48,9 @@ def _run_tasks(totalsegmentator, input_path, output_dir, tasks, device):
             else:
                 errors[task] = "did not create an output file"
         except Exception as task_error:
-            errors[task] = str(task_error)
+            # Keep the first real traceback visible when upstream reports only worker death.
+            print(re.sub(r'aca_[A-Za-z0-9_-]+', '[REDACTED]', traceback.format_exc()), file=sys.stderr)
+            errors[task] = re.sub(r'aca_[A-Za-z0-9_-]+', '[REDACTED]', str(task_error))
         except SystemExit as task_exit:
             # The upstream license check exits instead of raising Exception.
             # Preserve preceding public-model outputs and report this task missing.

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createPatientSceneTransform } from "../../utils/patientDisplay";
 import { useMemo } from "react";
 import GenericModel from "./GenericModel";
 import { getAnatomyColor } from "../../utils/anatomyColors";
@@ -16,30 +17,6 @@ const getAnatomyOpacity = (item) => {
     }
 
     return Math.max(Number.isFinite(sourceOpacity) ? sourceOpacity : 0.56, 0.56);
-};
-
-const createSceneTransform = (dimensions, spacing, targetSize = 95) => {
-    if (!Array.isArray(dimensions) || !Array.isArray(spacing)) return null;
-    if (dimensions.length < 3 || spacing.length < 3) return null;
-
-    const ranges = [
-        Number(dimensions[0]) * Number(spacing[2]),
-        Number(dimensions[1]) * Number(spacing[1]),
-        Number(dimensions[2]) * Number(spacing[0]),
-    ];
-    if (ranges.some((value) => !Number.isFinite(value) || value <= 0)) return null;
-
-    const center = [ranges[0] / 2, ranges[1] / 2, ranges[2] / 2];
-    const maxDimension = Math.max(...ranges);
-    const scale = targetSize / maxDimension;
-
-    const mapSourceToScene = ([z, y, x]) => [
-        (x - center[2]) * scale,
-        (z - center[0]) * scale,
-        -(y - center[1]) * scale,
-    ];
-
-    return { ranges, center, scale, mapSourceToScene };
 };
 
 const normalizeSceneModels = (models, targetSize = 95, transform = null) => {
@@ -168,10 +145,11 @@ const ModelContent = ({
     showLesion = true,
     dimensions,
     spacing,
+    geometry,
 }) => {
     const sceneTransform = useMemo(
-        () => createSceneTransform(dimensions, spacing, 95),
-        [dimensions, spacing],
+        () => createPatientSceneTransform(dimensions, spacing, geometry, 95),
+        [dimensions, spacing, geometry],
     );
     const anatomyMeshModels = useMemo(
         () =>

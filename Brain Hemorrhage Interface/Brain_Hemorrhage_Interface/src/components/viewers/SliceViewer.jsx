@@ -8,6 +8,8 @@ import {
     LuZoomIn,
     LuZoomOut,
 } from "react-icons/lu";
+import useDisplayGeometry from "../../hooks/useDisplayGeometry";
+import { sliceDisplay, displaySliceIndex } from "../../utils/patientDisplay";
 import MaskLayerGroups from "../common/MaskLayerGroups";
 import useMaskGroupExpansion from "../../hooks/useMaskGroupExpansion";
 import { getAnatomyColor } from "../../utils/anatomyColors";
@@ -169,12 +171,17 @@ const SliceViewer = ({
         [anatomyItems],
     );
 
+    const {geometry, error: geometryError} = useDisplayGeometry(sourceId);
+    const display = sliceDisplay(activeAxis, geometry);
+    const flipX = display?.flipX || false;
+    const flipY = display?.flipY || false;
     const activeCount = Math.max(axisCounts[activeAxis] || 1, 1);
     const activeIndex = Math.min(indexByAxis[activeAxis] || 0, activeCount - 1);
     const activeOption =
         axisOptions.find((option) => option.axis === activeAxis) || axisOptions[0];
     const sliceThickness = Number(spacing?.[activeOption.spacingIndex]) || 1;
-    const title = `${t?.(activeOption.nameKey) || activeOption.fallback} (${activeIndex + 1}/${activeCount}) - ${t?.("slice.thickness") || "Thickness"} ${sliceThickness.toFixed(2)} mm`;
+    const displayIndex = displaySliceIndex(activeIndex, activeCount, display?.reverse);
+    const title = `${t?.(activeOption.nameKey) || activeOption.fallback} (${displayIndex + 1}/${activeCount}) - ${t?.("slice.thickness") || "Thickness"} ${sliceThickness.toFixed(2)} mm`;
     const cacheScopeKey = `${sourceId || "current"}|${activeAxis}|${showMask ? 1 : 0}|${showAnatomy ? 1 : 0}|${sortedVisibleAnatomyKeys.join(",")}|${axisCounts.z}x${axisCounts.y}x${axisCounts.x}`;
 
     const readCachedUrl = useCallback((cacheKey) => sliceUrlCache.read(cacheKey), [sliceUrlCache]);
@@ -226,9 +233,13 @@ const SliceViewer = ({
         const maxPanY = Math.max(0, (targetHeight - displayHeight) / 2);
         const offsetX = (displayWidth - targetWidth) / 2 + clamp(pan.x, -maxPanX, maxPanX);
         const offsetY = (displayHeight - targetHeight) / 2 + clamp(pan.y, -maxPanY, maxPanY);
-        context.drawImage(image, offsetX, offsetY, targetWidth, targetHeight);
+        context.save();
+        context.translate(offsetX + (flipX ? targetWidth : 0), offsetY + (flipY ? targetHeight : 0));
+        context.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+        context.drawImage(image, 0, 0, targetWidth, targetHeight);
+        context.restore();
         setHasRenderedSlice(true);
-    }, [pan.x, pan.y, zoom]);
+    }, [pan.x, pan.y, zoom, flipX, flipY, geometry]);
 
     const drawSliceUrl = useCallback((url) => {
         if (!url) return;
@@ -538,7 +549,9 @@ const SliceViewer = ({
 
         container.addEventListener("wheel", handleWheel, { passive: false });
         return () => container.removeEventListener("wheel", handleWheel);
-    }, [setSliceZoom]);
+    }, [setSliceZoom, geometry]);
+
+    if (!geometry || !display) return <div role="status">{geometryError || (geometry ? "此影像的原生切面方向尚不支援。" : "正在讀取影像方向…")}</div>;
 
     return (
         <div className={`slice-view-box slice-controls-${controlsPresentation.placement}`}>
@@ -695,8 +708,8 @@ const SliceViewer = ({
                         type="range"
                         min="0"
                         max={activeCount - 1}
-                        value={activeIndex}
-                        onChange={(e) => updateIndex(e.target.value)}
+                        value={displayIndex}
+                        onChange={(e) => updateIndex(displaySliceIndex(e.target.value, activeCount, display?.reverse))}
                         className="slice-slider"
                     />
                 </div>

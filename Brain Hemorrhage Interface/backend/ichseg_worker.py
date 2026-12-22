@@ -4,9 +4,11 @@ import os
 import shutil
 import sys
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
 import SimpleITK as sitk
+import numpy as np
 import torch
 
 
@@ -17,6 +19,8 @@ ICHSEG_NNUNET_ROOT = ICHSEG_ROOT / "nnUNet"
 ICHSEG_CHECKPOINT_DIR = ICHSEG_ROOT / "預訓練權重檔" / "checkpoint"
 ICHSEG_FIRST_CHECKPOINT = ICHSEG_CHECKPOINT_DIR / "fold_0" / "checkpoint_final.pth"
 ICHSEG_RUNTIME_DIR = ICHSEG_ROOT / ".nnunet_runtime"
+ICHSEG_PROBABILITY_THRESHOLD = 0.4
+ICHSEG_HU_UPPER = 100.0
 
 
 def configure_nnunet_environment():
@@ -42,6 +46,16 @@ def _json_dump_if_changed(path, data):
     path.write_text(next_text, encoding="utf-8")
 
 
+def plans_for_inference(training_plans):
+    """Override only the inference HU cap; never mutate checkpoint metadata."""
+    plans = deepcopy(training_plans)
+    intensity = plans["foreground_intensity_properties_per_channel"]["0"]
+    if float(intensity["percentile_00_5"]) >= ICHSEG_HU_UPPER:
+        raise ValueError("ICHSeg HU upper bound must exceed the training lower bound")
+    intensity["percentile_99_5"] = ICHSEG_HU_UPPER
+    return plans
+
+
 def prepare_model_folder():
     if not ICHSEG_NNUNET_ROOT.exists():
         raise FileNotFoundError(f"ICHSeg nnUNet folder not found: {ICHSEG_NNUNET_ROOT}")
@@ -54,8 +68,11 @@ def prepare_model_folder():
     dataset_json = init_args.get("dataset_json")
     if not plans or not dataset_json:
         raise RuntimeError("ICHSeg checkpoint is missing nnU-Net plans or dataset_json metadata")
+    if dataset_json.get("labels") != {"background": 0, "ICH": 1}:
+        raise RuntimeError("ICHSeg probability threshold requires background=0 and ICH=1 labels")
 
-    _json_dump_if_changed(ICHSEG_CHECKPOINT_DIR / "plans.json", plans)
+    # Generated inference plans only; the .pth weights and training plans stay intact.
+    _json_dump_if_changed(ICHSEG_CHECKPOINT_DIR / "plans.json", plans_for_inference(plans))
     _json_dump_if_changed(ICHSEG_CHECKPOINT_DIR / "dataset.json", dataset_json)
     return ICHSEG_CHECKPOINT_DIR
 
@@ -146,6 +163,23 @@ def copy_binary_prediction_to_output(prediction_path, reference_path, output_pat
     sitk.WriteImage(binary, str(output_path))
 
 
+def copy_probability_prediction_to_output(probability_path, reference_path, output_path):
+    """Threshold native-grid foreground probabilities; preserve source CT geometry."""
+    reference = sitk.ReadImage(str(reference_path))
+    expected_shape = tuple(reversed(reference.GetSize()))
+    with np.load(str(probability_path), allow_pickle=False) as saved:
+        probabilities = saved["probabilities"]
+        if probabilities.shape != (2, *expected_shape):
+            raise ValueError("ICHSeg probabilities do not match the two-class source image grid")
+        foreground = probabilities[1]
+        if not np.all(np.isfinite(foreground)) or np.any((foreground < 0) | (foreground > 1)):
+            raise ValueError("ICHSeg foreground probabilities must be finite values in [0, 1]")
+        binary_array = (foreground > ICHSEG_PROBABILITY_THRESHOLD).astype(np.uint8)
+    binary = sitk.GetImageFromArray(binary_array)
+    binary.CopyInformation(reference)
+    sitk.WriteImage(binary, str(output_path))
+
+
 def run_prediction(input_path, output_path, folds, device, disable_tta, step_size):
     use_local_ichseg_nnunet()
 
@@ -173,6 +207,7 @@ def run_prediction(input_path, output_path, folds, device, disable_tta, step_siz
             torch.set_num_threads(1)
             torch.set_num_interop_threads(1)
 
+        print(f"ICHSeg tile_step_size={step_size}; ICH probability > {ICHSEG_PROBABILITY_THRESHOLD}; HU upper={ICHSEG_HU_UPPER}")
         predict_from_raw_data(
             str(nnunet_input_dir),
             str(nnunet_output_dir),
@@ -183,7 +218,9 @@ def run_prediction(input_path, output_path, folds, device, disable_tta, step_siz
             use_mirroring=not disable_tta,
             perform_everything_on_gpu=device.type == "cuda",
             verbose=True,
-            save_probabilities=False,
+            # Needed for thresholding after nnU-Net restores the source image grid.
+            # These intermediates remain inside TemporaryDirectory, not diagnostic exports.
+            save_probabilities=True,
             overwrite=True,
             checkpoint_name="checkpoint_final.pth",
             num_processes_preprocessing=0 if device.type == "cuda" else 1,
@@ -198,7 +235,10 @@ def run_prediction(input_path, output_path, folds, device, disable_tta, step_siz
                 raise RuntimeError("ICHSeg finished without writing a NIfTI prediction")
             prediction_path = predictions[0]
 
-        copy_binary_prediction_to_output(prediction_path, nnunet_input, output_path)
+        probability_path = prediction_path.with_suffix("").with_suffix(".npz")
+        if not probability_path.exists():
+            raise RuntimeError("ICHSeg did not export probabilities required for the 0.4 threshold")
+        copy_probability_prediction_to_output(probability_path, nnunet_input, output_path)
 
 
 def main():
